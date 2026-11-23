@@ -4,7 +4,7 @@ import { PublicShell } from "@/components/public/PublicShell";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function FiturPage() {
   const cms = await getPublicCmsContent();

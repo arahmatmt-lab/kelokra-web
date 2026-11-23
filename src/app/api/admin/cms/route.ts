@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getPromoSessionFromRequest } from "@/lib/promo-auth";
 import {
@@ -75,6 +75,7 @@ export async function PUT(req: NextRequest) {
       details: `${session.name} (@${session.username}) menyimpan perubahan pada ${sectionName}.`,
     }).catch(() => {});
 
+    revalidateTag("promo-cms");
     revalidatePath("/", "layout");
 
     return NextResponse.json({ success: true, cms: saved });

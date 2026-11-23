@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getPromoSessionFromRequest,
@@ -184,6 +184,7 @@ export async function POST(req: NextRequest) {
           module: "Backup",
           details: `Memulihkan konten CMS dari file backup JSON.`,
         }).catch(() => {});
+        revalidateTag("promo-cms");
         revalidatePath("/", "layout");
         return NextResponse.json({ success: true, cms: saved });
       }

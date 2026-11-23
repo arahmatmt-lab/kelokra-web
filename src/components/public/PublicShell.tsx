@@ -19,15 +19,15 @@ import { buildWhatsAppOrderUrl, trackWaClickClient } from "@/lib/wa-helper";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 
 const NAV_LINKS = [
-  { href: "/", label: "Beranda" },
-  { href: "/tentang", label: "Tentang Kami" },
-  { href: "/fitur", label: "Fitur Sistem" },
-  { href: "/galeri", label: "Galeri" },
-  { href: "/harga", label: "Harga / Paket" },
-  { href: "/testimoni", label: "Testimoni" },
-  { href: "/blog", label: "Blog" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/kontak", label: "Kontak" },
+  { href: "/", label: "Beranda", mobileLabel: "Beranda" },
+  { href: "/tentang", label: "Tentang", mobileLabel: "Tentang Kami" },
+  { href: "/fitur", label: "Fitur", mobileLabel: "Fitur Sistem" },
+  { href: "/galeri", label: "Galeri", mobileLabel: "Galeri Aplikasi" },
+  { href: "/harga", label: "Harga", mobileLabel: "Harga / Paket" },
+  { href: "/testimoni", label: "Testimoni", mobileLabel: "Testimoni" },
+  { href: "/blog", label: "Blog", mobileLabel: "Blog & Artikel" },
+  { href: "/faq", label: "FAQ", mobileLabel: "FAQ" },
+  { href: "/kontak", label: "Kontak", mobileLabel: "Kontak" },
 ];
 
 export function PublicShell({
@@ -39,10 +39,16 @@ export function PublicShell({
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<string | null>(null);
   const [isSubscribing, setIsSubscribing] = useState(false);
+
+  useEffect(() => {
+    setPendingHref(null);
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     try {
@@ -149,9 +155,19 @@ export function PublicShell({
   return (
     <div className="min-h-screen flex flex-col">
       {/* Sticky Navbar */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#091B22]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#091B22]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 relative">
+        {pendingHref && pendingHref !== pathname && (
+          <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500 animate-pulse" />
+        )}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            prefetch={true}
+            onClick={() => {
+              if (pathname !== "/") setPendingHref("/");
+            }}
+            className="flex items-center gap-2.5 shrink-0"
+          >
             <div className="bg-white rounded-xl px-2.5 py-1 border border-slate-100 shadow-xs">
               <img
                 src={cms.site.logoUrl || "/kelokra-logo.png"}
@@ -161,17 +177,22 @@ export function PublicShell({
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
             {NAV_LINKS.map((item) => {
-              const active =
+              const currentActive =
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
+              const active = pendingHref ? pendingHref === item.href : currentActive;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition ${
+                  prefetch={true}
+                  onClick={() => {
+                    if (pathname !== item.href) setPendingHref(item.href);
+                  }}
+                  className={`whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] font-semibold transition active:scale-95 ${
                     active
                       ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold"
                       : "text-slate-600 dark:text-slate-300 hover:text-[#0F2933] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800"
@@ -183,13 +204,13 @@ export function PublicShell({
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             {cms.site.darkModeAllowToggle && (
               <button
                 type="button"
                 onClick={toggleDark}
                 aria-label="Ubah Tema Gelap/Terang"
-                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95"
               >
                 {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -200,7 +221,7 @@ export function PublicShell({
                 whatsapp={cms.whatsapp}
                 label={cms.whatsapp.buttonLabels.navbar}
                 source="navbar"
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+                className="hidden sm:inline-flex whitespace-nowrap items-center gap-2 px-3.5 xl:px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs xl:text-sm font-bold shadow-sm transition active:scale-95"
               />
             )}
 
@@ -208,7 +229,7 @@ export function PublicShell({
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Menu Navigasi"
-              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 active:scale-95"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -217,24 +238,29 @@ export function PublicShell({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#091B22] px-4 py-4 space-y-1.5">
+          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#091B22] px-4 py-3 space-y-1 max-h-[80vh] overflow-y-auto shadow-lg">
             {NAV_LINKS.map((item) => {
-              const active =
+              const currentActive =
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
+              const active = pendingHref ? pendingHref === item.href : currentActive;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                  prefetch={true}
+                  onClick={() => {
+                    if (pathname !== item.href) setPendingHref(item.href);
+                    setMobileOpen(false);
+                  }}
+                  className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-[0.99] ${
                     active
                       ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold"
                       : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
-                  {item.label}
+                  {item.mobileLabel}
                 </Link>
               );
             })}

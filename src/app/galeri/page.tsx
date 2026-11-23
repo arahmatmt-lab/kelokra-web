@@ -3,7 +3,7 @@ import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { GalleryGridClient } from "@/components/public/GalleryGridClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function GaleriPage() {
   const cms = await getPublicCmsContent();

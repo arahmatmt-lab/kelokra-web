@@ -4,7 +4,7 @@ import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function TestimoniPage() {
   const cms = await getPublicCmsContent();

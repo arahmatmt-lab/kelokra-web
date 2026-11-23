@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { unstable_cache } from "next/cache";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { DEFAULT_PROMO_CMS } from "@/lib/default-promo";
 import type {
@@ -84,8 +85,13 @@ export function mergeCmsDefaults(
   if (!partial || typeof partial !== "object") {
     return structuredClone(DEFAULT_PROMO_CMS);
   }
+  const mergedSite = { ...DEFAULT_PROMO_CMS.site, ...(partial.site || {}) };
+  if (mergedSite.contactEmail === "halo@kelokra.web.id") {
+    mergedSite.contactEmail = "kelokra@gmail.com";
+  }
+
   return {
-    site: { ...DEFAULT_PROMO_CMS.site, ...(partial.site || {}) },
+    site: mergedSite,
     home: {
       ...DEFAULT_PROMO_CMS.home,
       ...(partial.home || {}),
@@ -225,7 +231,7 @@ async function ensurePromoSchema(): Promise<NeonQueryFunction<false, false>> {
   return sql;
 }
 
-export async function getPublicCmsContent(): Promise<PromoCmsContent> {
+async function fetchPublicCmsRaw(): Promise<PromoCmsContent> {
   if (!isPromoCloudConfigured()) {
     return readLocalState().cms;
   }
@@ -240,6 +246,12 @@ export async function getPublicCmsContent(): Promise<PromoCmsContent> {
     return structuredClone(DEFAULT_PROMO_CMS);
   }
 }
+
+export const getPublicCmsContent = unstable_cache(
+  fetchPublicCmsRaw,
+  ["kelokra-promo-public-cms"],
+  { tags: ["promo-cms"], revalidate: 60 }
+);
 
 export async function saveCmsContent(cms: PromoCmsContent): Promise<PromoCmsContent> {
   const clean = mergeCmsDefaults(cms);

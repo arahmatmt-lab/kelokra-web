@@ -13,7 +13,7 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     maintenanceMessage:
       "Website promosi KELOKRA sedang dalam pembaruan singkat. Untuk pemesanan atau konsultasi, silakan hubungi WhatsApp kami di bawah ini.",
     newsletterEnabled: true,
-    contactEmail: "halo@kelokra.web.id",
+    contactEmail: "kelokra@gmail.com",
     contactAddress: "Indonesia • Layanan Cloud Online Seluruh Wilayah",
     socialInstagram: "",
     socialTiktok: "",

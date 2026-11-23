@@ -4,7 +4,7 @@ import { PublicShell } from "@/components/public/PublicShell";
 import { FaqAccordionClient } from "@/components/public/FaqAccordionClient";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function FaqPage() {
   const cms = await getPublicCmsContent();
