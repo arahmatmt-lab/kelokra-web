@@ -249,7 +249,7 @@ async function fetchPublicCmsRaw(): Promise<PromoCmsContent> {
 
 export const getPublicCmsContent = unstable_cache(
   fetchPublicCmsRaw,
-  ["kelokra-promo-public-cms"],
+  ["kelokra-web-public-cms"],
   { tags: ["promo-cms"], revalidate: 60 }
 );
 

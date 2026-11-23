@@ -6,7 +6,7 @@ export const PROMO_SESSION_COOKIE = "kelokra_promo_session";
 
 const FALLBACK_SECRET = crypto
   .createHash("sha256")
-  .update("kelokra-promo-cms-signing-key-v1")
+  .update("kelokra-web-cms-signing-key-v1")
   .digest("hex");
 
 function getSigningSecret(): string {

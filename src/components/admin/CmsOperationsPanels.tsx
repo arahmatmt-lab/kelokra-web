@@ -71,7 +71,7 @@ export function CmsOperationsPanels({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `kelokra-promo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `kelokra-web-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     onToast("Backup konten CMS (.json) berhasil diunduh.");
