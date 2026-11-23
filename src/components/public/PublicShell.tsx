@@ -1,0 +1,424 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Menu,
+  X,
+  Moon,
+  Sun,
+  MessageCircle,
+  Mail,
+  MapPin,
+  Wrench,
+  CheckCircle2,
+} from "lucide-react";
+import type { PromoCmsContent } from "@/types/promo";
+import { buildWhatsAppOrderUrl, trackWaClickClient } from "@/lib/wa-helper";
+import { WhatsAppButton } from "@/components/public/WhatsAppButton";
+
+const NAV_LINKS = [
+  { href: "/", label: "Beranda" },
+  { href: "/tentang", label: "Tentang Kami" },
+  { href: "/fitur", label: "Fitur Sistem" },
+  { href: "/galeri", label: "Galeri" },
+  { href: "/harga", label: "Harga / Paket" },
+  { href: "/testimoni", label: "Testimoni" },
+  { href: "/blog", label: "Blog" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/kontak", label: "Kontak" },
+];
+
+export function PublicShell({
+  cms,
+  children,
+}: {
+  cms: PromoCmsContent;
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState<string | null>(null);
+  const [isSubscribing, setIsSubscribing] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("kelokra_promo_theme");
+      if (saved === "dark" && cms.site.darkModeAllowToggle) {
+        document.documentElement.classList.add("dark");
+        setIsDark(true);
+      } else {
+        document.documentElement.classList.remove("dark");
+        setIsDark(false);
+      }
+    } catch {
+      // Ignore theme storage error
+    }
+  }, [cms.site.darkModeAllowToggle]);
+
+  useEffect(() => {
+    try {
+      if (!sessionStorage.getItem("kelokra_pv_tracked")) {
+        sessionStorage.setItem("kelokra_pv_tracked", "1");
+        fetch("/api/analytics", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ event: "page_view" }),
+        }).catch(() => {});
+      }
+    } catch {
+      // Non-blocking
+    }
+  }, []);
+
+  const toggleDark = () => {
+    const next = !isDark;
+    setIsDark(next);
+    if (next) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    try {
+      localStorage.setItem("kelokra_promo_theme", next ? "dark" : "light");
+    } catch {
+      // Ignore
+    }
+  };
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim() || isSubscribing) return;
+    setIsSubscribing(true);
+    setNewsletterStatus(null);
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: newsletterEmail }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setNewsletterStatus(data.error || "Gagal mendaftar.");
+      } else {
+        setNewsletterEmail("");
+        setNewsletterStatus(data.message || "Berhasil berlangganan informasi!");
+      }
+    } catch {
+      setNewsletterStatus("Gagal terhubung ke server.");
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
+
+  if (cms.site.maintenanceMode) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-br from-emerald-50 via-white to-slate-50 dark:from-[#091B22] dark:to-[#0F2933] text-center">
+        <div className="max-w-lg w-full bg-white dark:bg-[#0F2933] border border-slate-200 dark:border-slate-700 rounded-3xl p-8 shadow-xl space-y-5">
+          <div className="flex justify-center">
+            <img
+              src={cms.site.logoUrl || "/kelokra-logo.png"}
+              alt={cms.site.siteName}
+              className="h-10 w-auto object-contain bg-white rounded-xl px-3 py-1"
+            />
+          </div>
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <Wrench className="w-7 h-7" />
+          </div>
+          <h1 className="text-2xl font-extrabold text-[#0F2933] dark:text-white">
+            Sedang Pemeliharaan Sistem
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {cms.site.maintenanceMessage}
+          </p>
+          <div className="pt-2">
+            <WhatsAppButton
+              whatsapp={cms.whatsapp}
+              label="Hubungi WhatsApp KELOKRA"
+              source="maintenance"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Sticky Navbar */}
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#091B22]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <div className="bg-white rounded-xl px-2.5 py-1 border border-slate-100 shadow-xs">
+              <img
+                src={cms.site.logoUrl || "/kelokra-logo.png"}
+                alt={cms.site.siteName}
+                className="h-7 w-auto object-contain"
+              />
+            </div>
+          </Link>
+
+          <nav className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition ${
+                    active
+                      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold"
+                      : "text-slate-600 dark:text-slate-300 hover:text-[#0F2933] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            {cms.site.darkModeAllowToggle && (
+              <button
+                type="button"
+                onClick={toggleDark}
+                aria-label="Ubah Tema Gelap/Terang"
+                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              >
+                {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+            )}
+
+            {cms.whatsapp.enabled && cms.whatsapp.positions.navbar && (
+              <WhatsAppButton
+                whatsapp={cms.whatsapp}
+                label={cms.whatsapp.buttonLabels.navbar}
+                source="navbar"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+              />
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Menu Navigasi"
+              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#091B22] px-4 py-4 space-y-1.5">
+            {NAV_LINKS.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                    active
+                      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold"
+                      : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            {cms.whatsapp.enabled && cms.whatsapp.positions.navbar && (
+              <div className="pt-2">
+                <WhatsAppButton
+                  whatsapp={cms.whatsapp}
+                  label={cms.whatsapp.buttonLabels.navbar}
+                  source="mobile_navbar"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 text-white text-sm font-bold"
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1">{children}</main>
+
+      {/* Footer */}
+      <footer className="bg-[#0F2933] text-slate-300 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="md:col-span-4 space-y-4">
+            <div className="inline-block bg-white rounded-xl px-3 py-1.5">
+              <img
+                src={cms.site.logoUrl || "/kelokra-logo.png"}
+                alt={cms.site.siteName}
+                className="h-7 w-auto object-contain"
+              />
+            </div>
+            <p className="text-sm font-bold text-emerald-400">
+              {cms.site.tagline}
+            </p>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              {cms.site.footerNote}
+            </p>
+            <div className="space-y-1.5 text-xs text-slate-300 pt-1">
+              {cms.whatsapp.enabled && cms.whatsapp.positions.footer && (
+                <a
+                  href={buildWhatsAppOrderUrl(cms.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWaClickClient("footer")}
+                  className="flex items-center gap-2 text-emerald-400 hover:underline font-semibold"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp: {cms.whatsapp.phoneDisplay}</span>
+                </a>
+              )}
+              {cms.site.contactEmail && (
+                <p className="flex items-center gap-2 text-slate-400">
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>{cms.site.contactEmail}</span>
+                </p>
+              )}
+              {cms.site.contactAddress && (
+                <p className="flex items-center gap-2 text-slate-400">
+                  <MapPin className="w-4 h-4 shrink-0" />
+                  <span>{cms.site.contactAddress}</span>
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="md:col-span-4 grid grid-cols-2 gap-4 text-xs">
+            <div className="space-y-2.5">
+              <p className="text-white font-extrabold uppercase tracking-wider text-[11px]">
+                Produk
+              </p>
+              <div className="flex flex-col space-y-2">
+                <Link href="/" className="hover:text-emerald-400 transition">Beranda</Link>
+                <Link href="/tentang" className="hover:text-emerald-400 transition">Tentang Kami</Link>
+                <Link href="/fitur" className="hover:text-emerald-400 transition">Fitur Sistem</Link>
+                <Link href="/galeri" className="hover:text-emerald-400 transition">Galeri Aplikasi</Link>
+                <Link href="/harga" className="hover:text-emerald-400 transition">Harga / Paket</Link>
+              </div>
+            </div>
+            <div className="space-y-2.5">
+              <p className="text-white font-extrabold uppercase tracking-wider text-[11px]">
+                Informasi
+              </p>
+              <div className="flex flex-col space-y-2">
+                <Link href="/testimoni" className="hover:text-emerald-400 transition">Testimoni</Link>
+                <Link href="/blog" className="hover:text-emerald-400 transition">Blog & Artikel</Link>
+                <Link href="/faq" className="hover:text-emerald-400 transition">FAQ</Link>
+                <Link href="/kontak" className="hover:text-emerald-400 transition">Kontak</Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="md:col-span-4 space-y-3">
+            {cms.site.newsletterEnabled && (
+              <>
+                <p className="text-white font-extrabold text-sm">
+                  Dapatkan Info Pembaruan KELOKRA
+                </p>
+                <p className="text-xs text-slate-400">
+                  Tinggalkan email Anda untuk menerima info fitur baru & promo resmi KELOKRA.
+                </p>
+                <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder="emailanda@gmail.com"
+                    className="flex-1 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-400"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubscribing}
+                    className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shrink-0"
+                  >
+                    {isSubscribing ? "..." : "Daftar"}
+                  </button>
+                </form>
+                {newsletterStatus && (
+                  <p className="text-[11px] text-emerald-400 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>{newsletterStatus}</span>
+                  </p>
+                )}
+              </>
+            )}
+
+            {(cms.site.socialInstagram ||
+              cms.site.socialTiktok ||
+              cms.site.socialYoutube) && (
+              <div className="flex flex-wrap gap-3 pt-2 text-xs">
+                {cms.site.socialInstagram && (
+                  <a
+                    href={cms.site.socialInstagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-400 hover:underline"
+                  >
+                    Instagram
+                  </a>
+                )}
+                {cms.site.socialTiktok && (
+                  <a
+                    href={cms.site.socialTiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-400 hover:underline"
+                  >
+                    TikTok
+                  </a>
+                )}
+                {cms.site.socialYoutube && (
+                  <a
+                    href={cms.site.socialYoutube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-400 hover:underline"
+                  >
+                    YouTube
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 py-4 px-4 sm:px-6 text-center text-[11px] text-slate-400">
+          © {new Date().getFullYear()} {cms.site.siteName}. Seluruh hak cipta dilindungi.
+        </div>
+      </footer>
+
+      {/* Floating WhatsApp Button */}
+      {cms.whatsapp.enabled && cms.whatsapp.positions.floating && (
+        <a
+          href={buildWhatsAppOrderUrl(cms.whatsapp)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackWaClickClient("floating")}
+          aria-label="Order atau Konsultasi via WhatsApp"
+          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:scale-105 transition"
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span className="hidden sm:inline">{cms.whatsapp.buttonLabels.navbar || "Order Sekarang"}</span>
+        </a>
+      )}
+    </div>
+  );
+}

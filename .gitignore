@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+.env*.local
+data/promo-local.json
+*.tsbuildinfo
+next-env.d.ts

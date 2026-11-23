@@ -1,0 +1,461 @@
+import type { PromoCmsContent } from "@/types/promo";
+
+export const DEFAULT_PROMO_CMS: PromoCmsContent = {
+  site: {
+    siteName: "KELOKRA",
+    tagline: "Kelola Bisnis Lebih Mudah",
+    logoUrl: "/kelokra-logo.png",
+    faviconUrl: "/kelokra-k-logo.png",
+    primaryColor: "#10B981",
+    fontFamily: "Plus Jakarta Sans",
+    darkModeAllowToggle: true,
+    maintenanceMode: false,
+    maintenanceMessage:
+      "Website promosi KELOKRA sedang dalam pembaruan singkat. Untuk pemesanan atau konsultasi, silakan hubungi WhatsApp kami di bawah ini.",
+    newsletterEnabled: true,
+    contactEmail: "halo@kelokra.web.id",
+    contactAddress: "Indonesia • Layanan Cloud Online Seluruh Wilayah",
+    socialInstagram: "",
+    socialTiktok: "",
+    socialYoutube: "",
+    footerNote: "KELOKRA — Kelola Bisnis Lebih Mudah. Sistem Kasir Pintar Multi-Tenant.",
+  },
+  home: {
+    heroBadge: "Sistem Kasir Cloud & Mode Offline PWA",
+    heroTitle: "Kelola Penjualan, Stok & Laba Usaha Lebih Rapi dalam Satu Sistem Kasir",
+    heroSubtitle:
+      "KELOKRA membantu pemilik usaha dan kasir mencatat transaksi lebih cepat, memantau stok opname, menerima pembayaran Tunai, QRIS, maupun Transfer, hingga membaca laporan laba rugi secara real-time dari Laptop maupun HP.",
+    heroSecondaryCta: "Lihat Fitur",
+    benefitsTitle: "Mengapa Bisnis Memilih KELOKRA?",
+    benefitsSubtitle:
+      "Dirancang sederhana untuk operasional harian kasir di toko, sekaligus lengkap untuk kontrol pemilik usaha dari mana saja.",
+    benefits: [
+      {
+        id: "ben-1",
+        title: "Sinkronisasi Cloud & Mode Offline",
+        description:
+          "Data transaksi dan stok tersinkron ke database Cloud antar perangkat, tetap bisa mencatat transaksi Tunai saat internet terputus.",
+        icon: "Cloud",
+      },
+      {
+        id: "ben-2",
+        title: "Kontrol Owner & Kasir Terpisah",
+        description:
+          "Hak akses kasir dibatasi hanya pada operasional jualan harian, sementara laporan laba rugi dan HPP hanya dapat dibuka Owner.",
+        icon: "ShieldCheck",
+      },
+      {
+        id: "ben-3",
+        title: "Cetak Struk Thermal & WhatsApp",
+        description:
+          "Mendukung cetak struk printer thermal 58mm/80mm serta kirim ringkasan struk digital langsung ke WhatsApp pelanggan.",
+        icon: "Printer",
+      },
+      {
+        id: "ben-4",
+        title: "Pembayaran Fleksibel Toko",
+        description:
+          "Mendukung pembayaran Tunai hitung kembalian otomatis, upload gambar QRIS toko, serta rekening M-Banking dan E-Wallet.",
+        icon: "QrCode",
+      },
+    ],
+    showStats: false,
+    stats: [
+      { id: "st-1", label: "Mode Operasional", value: "Online & Offline" },
+      { id: "st-2", label: "Perangkat", value: "Laptop, Tablet, HP" },
+      { id: "st-3", label: "Ukuran Thermal", value: "58mm & 80mm" },
+    ],
+    closingTitle: "Siap Membuat Pencatatan Toko Anda Lebih Teratur?",
+    closingSubtitle:
+      "Konsultasikan kebutuhan usaha Anda bersama tim KELOKRA via WhatsApp dan dapatkan panduan aktivasi akun toko.",
+  },
+  about: {
+    headline: "Tentang KELOKRA",
+    profile:
+      "KELOKRA adalah platform Point of Sale (POS) dan manajemen bisnis berbasis web yang dibangun untuk membantu pelaku UMKM, kedai kopi, toko ritel, kuliner, hingga usaha berkembang mengelola penjualan, stok barang, dan arus kas secara praktis tanpa instalasi rumit.",
+    vision:
+      "Menjadikan teknologi pencatatan kasir dan keuangan bisnis yang rapi dapat diakses dengan mudah oleh setiap pemilik usaha dari komputer maupun smartphone.",
+    missions: [
+      "Menghadirkan antarmuka kasir yang cepat dipelajari dalam hitungan menit oleh staf baru.",
+      "Menjaga isolasi dan keamanan data setiap toko pada sistem cloud modern.",
+      "Menyediakan perhitungan HPP, omzet bersih, dan laba operasional yang transparan bagi pemilik usaha.",
+      "Memberikan fleksibilitas transaksi Tunai di kondisi offline agar antrean kasir tidak terhenti.",
+    ],
+    problemsSolved: [
+      "Nota penjualan masih dicatat manual di kertas sehingga rawan hilang dan sulit direkap.",
+      "Stok barang di rak sering selisih karena mutasi barang masuk dan keluar tidak tercatat.",
+      "Pemilik toko kesulitan mengetahui laba bersih setelah dipotong HPP, diskon, retur, dan biaya operasional.",
+      "Data toko terikat di satu komputer saja sehingga Owner tidak bisa memantau dari HP.",
+    ],
+    advantages: [
+      "Akses langsung dari browser web (pos.kelokra.web.id) atau install sebagai aplikasi PWA.",
+      "Pilihan paket Owner + Kasir (akun kasir terpisah) maupun Owner Include Kasir (serba sendiri).",
+      "Keamanan akun Owner dilengkapi verifikasi OTP Gmail untuk pergantian kata sandi.",
+      "Backup & Restore data toko kapan saja dalam format JSON serta Export laporan CSV aman untuk Excel.",
+    ],
+    teamNote:
+      "Dikembangkan oleh tim pengembang KELOKRA dengan fokus pada keandalan operasional toko sehari-hari dan dukungan langsung via WhatsApp.",
+  },
+  features: [
+    {
+      id: "feat-dashboard",
+      title: "Dashboard Bisnis Real-Time",
+      description:
+        "Ringkasan penjualan hari ini, jumlah transaksi, produk terjual, estimasi laba bersih, grafik penjualan per jam, produk terlaris, serta peringatan stok menipis.",
+      category: "Analitik",
+      icon: "LayoutDashboard",
+      active: true,
+      order: 1,
+    },
+    {
+      id: "feat-pos",
+      title: "Transaksi Kasir (POS) Cepat",
+      description:
+        "Cari produk/SKU, scan barcode, atur jumlah & diskon, tahan pesanan (Hold Transaksi), dan proses bayar Tunai, QRIS toko, atau M-Banking / E-Wallet.",
+      category: "Kasir",
+      icon: "ShoppingCart",
+      active: true,
+      order: 2,
+    },
+    {
+      id: "feat-products",
+      title: "Manajemen & Kategori Produk",
+      description:
+        "Kelola nama barang, SKU, barcode, harga beli (HPP), harga jual, stok minimum, satuan, serta pengelompokan kategori Minuman, Makanan, Snack, dan Lainnya.",
+      category: "Produk",
+      icon: "Package",
+      active: true,
+      order: 3,
+    },
+    {
+      id: "feat-inventory",
+      title: "Stok Barang & Stok Opname",
+      description:
+        "Pantau kartu riwayat mutasi stok (IN, OUT, OPNAME, RETURN_IN, RETURN_OUT) dan lakukan Stok Opname untuk menyamakan stok sistem dengan stok fisik rak.",
+      category: "Inventaris",
+      icon: "Boxes",
+      active: true,
+      order: 4,
+    },
+    {
+      id: "feat-purchases",
+      title: "Pembelian Supplier & Retur",
+      description:
+        "Buat Purchase Order (PO) ke supplier, terima barang langsung menambah stok, simpan data pemasok, serta catat Retur Pelanggan & Retur Supplier.",
+      category: "Inventaris",
+      icon: "Truck",
+      active: true,
+      order: 5,
+    },
+    {
+      id: "feat-reports",
+      title: "Laporan Penjualan & Export CSV",
+      description:
+        "Rekap riwayat transaksi, performa produk beserta margin per unit, data pelanggan aktif, serta unduh laporan CSV aman untuk dibuka di Excel.",
+      category: "Laporan",
+      icon: "BarChart3",
+      active: true,
+      order: 6,
+    },
+    {
+      id: "feat-finance",
+      title: "Laporan Keuangan & Shift Kasir",
+      description:
+        "Catat buka/tutup shift kasir (modal awal laci hingga setor tutup kas), catat pengeluaran operasional, dan lihat perhitungan Omzet Bersih, Laba Kotor, hingga Laba Operasional.",
+      category: "Keuangan",
+      icon: "Wallet",
+      active: true,
+      order: 7,
+    },
+    {
+      id: "feat-users",
+      title: "Manajemen Pengguna & RBAC",
+      description:
+        "Pemisahan hak akses Owner dan Kasir, pilihan paket Owner + Kasir atau Owner Include Kasir, pantau masa aktif akun, serta ubah sandi Owner dengan OTP Gmail.",
+      category: "Keamanan",
+      icon: "UserCog",
+      active: true,
+      order: 8,
+    },
+    {
+      id: "feat-receipt",
+      title: "Cetak Struk Thermal & WhatsApp",
+      description:
+        "Mendukung ukuran kertas printer thermal 58mm dan 80mm, kustomisasi catatan kaki struk, serta pengiriman ringkasan struk langsung ke WhatsApp pelanggan.",
+      category: "Kasir",
+      icon: "Printer",
+      active: true,
+      order: 9,
+    },
+    {
+      id: "feat-offline",
+      title: "Mode Offline PWA & Cloud Sync",
+      description:
+        "Dapat di-install di HP/Desktop tanpa Play Store, tetap memproses transaksi Tunai saat internet putus, lalu sinkronisasi ke Cloud saat terhubung kembali.",
+      category: "Teknologi",
+      icon: "Cloud",
+      active: true,
+      order: 10,
+    },
+  ],
+  gallery: [
+    {
+      id: "gal-dashboard",
+      title: "Dashboard Monitoring Owner",
+      category: "Dashboard",
+      mediaType: "mockup",
+      mockupKey: "dashboard",
+      url: "",
+      caption:
+        "Tampilan ringkasan omzet harian, grafik jam sibuk, produk terlaris, dan pengingat stok menipis.",
+      visible: true,
+      order: 1,
+    },
+    {
+      id: "gal-pos",
+      title: "Layar Kasir POS Responsif",
+      category: "Kasir POS",
+      mediaType: "mockup",
+      mockupKey: "pos",
+      url: "",
+      caption:
+        "Pencarian produk cepat, barcode scanner, fitur Hold Transaksi, dan pilihan bayar Tunai/QRIS/Transfer.",
+      visible: true,
+      order: 2,
+    },
+    {
+      id: "gal-products",
+      title: "Katalog Produk & Kartu Stok",
+      category: "Produk & Stok",
+      mediaType: "mockup",
+      mockupKey: "products",
+      url: "",
+      caption:
+        "Kelola harga modal (HPP), harga jual, stok minimum, serta mutasi stok opname secara rapi.",
+      visible: true,
+      order: 3,
+    },
+    {
+      id: "gal-reports",
+      title: "Laporan Laba Rugi & Export CSV",
+      category: "Laporan",
+      mediaType: "mockup",
+      mockupKey: "reports",
+      url: "",
+      caption:
+        "Perhitungan otomatis Penjualan Kotor dikurangi diskon, retur, HPP, dan pengeluaran operasional.",
+      visible: true,
+      order: 4,
+    },
+    {
+      id: "gal-settings",
+      title: "Pengaturan QRIS, Struk & Akun",
+      category: "Pengaturan",
+      mediaType: "mockup",
+      mockupKey: "settings",
+      url: "",
+      caption:
+        "Upload QRIS toko, daftar rekening M-Banking/E-Wallet, pilih kertas 58/80mm, dan backup JSON.",
+      visible: true,
+      order: 5,
+    },
+  ],
+  packages: [
+    {
+      id: "pkg-include-kasir",
+      name: "Paket Owner Include Kasir",
+      subtitle: "Cocok untuk pemilik usaha yang mengoperasikan kasir secara mandiri",
+      priceText: "Tanyakan Harga",
+      billingPeriod: "Bulanan / Tahunan",
+      askPriceOnly: true,
+      highlighted: false,
+      badgeText: "Hemat Mandiri",
+      features: [
+        "1 Akun Owner dengan akses penuh termasuk layar POS",
+        "Dashboard, Produk, Inventaris & Stok Opname",
+        "Pembelian Supplier, PO, Retur & Pelanggan",
+        "Laporan Penjualan, Laba Rugi & Export CSV",
+        "Tunai, Upload QRIS Toko & Rekening Transfer",
+        "Cetak Struk Thermal 58mm/80mm & WhatsApp",
+        "Sinkronisasi Cloud & Mode Offline PWA",
+      ],
+      visible: true,
+      order: 1,
+    },
+    {
+      id: "pkg-owner-plus-kasir",
+      name: "Paket Owner + Kasir",
+      subtitle: "Ideal untuk toko dengan staf kasir dan pemisahan hak akses",
+      priceText: "Tanyakan Harga",
+      billingPeriod: "Bulanan / Tahunan",
+      askPriceOnly: true,
+      highlighted: true,
+      badgeText: "Paling Direkomendasikan",
+      features: [
+        "Akun Owner + Akun Kasir terpisah",
+        "Kontrol RBAC ketat (Kasir fokus POS & Shift)",
+        "Pemantauan stok, omzet & laba oleh Owner dari HP/Laptop",
+        "Keamanan akun Owner dengan OTP Gmail",
+        "Semua fitur POS, QRIS, Struk Thermal & WhatsApp",
+        "Laporan Keuangan Lengkap & Audit Log",
+        "Dukungan konsultasi & perpanjangan via WhatsApp",
+      ],
+      visible: true,
+      order: 2,
+    },
+    {
+      id: "pkg-custom",
+      name: "Paket Tahunan / Konsultasi Khusus",
+      subtitle: "Penyesuaian durasi langganan atau kebutuhan beberapa akun kasir",
+      priceText: "Tanyakan Harga",
+      billingPeriod: "Sesuai Kebutuhan",
+      askPriceOnly: true,
+      highlighted: false,
+      badgeText: "Fleksibel",
+      features: [
+        "Penambahan jumlah akun Kasir sesuai cabang/shift",
+        "Pilihan durasi langganan beberapa bulan atau 1 tahun",
+        "Pendampingan setup awal produk & pembayaran toko",
+        "Prioritas respon fitur melalui menu Saran Pengembang",
+      ],
+      visible: true,
+      order: 3,
+    },
+  ],
+  testimonials: [
+    {
+      id: "test-1",
+      customerName: "Rama Pratama (Contoh Testimoni)",
+      businessName: "Kedai Kopi Nusantara",
+      rating: 5,
+      comment:
+        "Silakan ubah atau tambahkan testimoni asli pelanggan Anda melalui Dashboard Super Admin pada menu Testimoni.",
+      visible: false,
+      order: 1,
+    },
+  ],
+  articles: [
+    {
+      id: "art-1",
+      slug: "cara-memisahkan-hak-akses-owner-dan-kasir-agar-toko-aman",
+      title: "Cara Memisahkan Hak Akses Owner dan Kasir Agar Keuangan Toko Aman",
+      category: "Manajemen Toko",
+      thumbnailUrl: "",
+      excerpt:
+        "Mengapa staf kasir tidak seharusnya melihat harga modal (HPP) dan total laba bersih toko, serta bagaimana KELOKRA mengaturnya secara otomatis.",
+      content:
+        "Salah satu kendala yang sering dialami pemilik toko saat mulai memiliki karyawan kasir adalah keterbukaan data yang berlebihan. Di aplikasi yang tidak memiliki pemisahan hak akses, kasir dapat melihat harga beli modal (HPP), margin keuntungan, hingga laporan keuangan bulanan.\n\nMelalui paket Owner + Kasir di KELOKRA, staf kasir hanya memiliki akses ke layar penjualan (POS), katalog produk, mutasi inventaris, data pelanggan, serta catatan buka/tutup shift kasir.\n\nSementara itu, pemilik usaha (Owner) memegang kendali penuh atas menu Pembelian Supplier, Laporan Laba Rugi, Pengaturan Metode Pembayaran QRIS/Transfer, hingga keamanan kata sandi via OTP Gmail. Dengan pemisahan ini, kasir bekerja cepat dan data strategis bisnis Anda tetap terlindungi.",
+      status: "PUBLISHED",
+      author: "Tim KELOKRA",
+      publishedAt: "2026-11-23",
+      updatedAt: "2026-11-23",
+    },
+    {
+      id: "art-2",
+      slug: "panduan-stok-opname-rutin-mencegah-selisih-barang",
+      title: "Panduan Stok Opname Rutin untuk Mencegah Selisih Barang di Rak",
+      category: "Inventaris",
+      thumbnailUrl: "",
+      excerpt:
+        "Langkah praktis mencocokkan stok fisik rak dengan catatan sistem menggunakan fitur Inventaris & Stok Opname KELOKRA.",
+      content:
+        "Selisih stok sering terjadi karena barang rusak, kesalahan hitung saat barang datang, atau lupa mencatat barang keluar di luar penjualan normal.\n\nDengan melakukan Stok Opname secara berkala minimal seminggu sekali untuk produk terlaris, pemilik usaha dapat langsung mendeteksi selisih lebih awal.\n\nDi KELOKRA, Anda cukup membuka menu Inventaris, memilih tombol Stok Opname, memilih produk, lalu mengisikan jumlah fisik aktual beserta alasannya. Sistem akan otomatis menyesuaikan saldo stok dan merekam jejak mutasinya lengkap dengan nama petugas.",
+      status: "PUBLISHED",
+      author: "Tim KELOKRA",
+      publishedAt: "2026-11-23",
+      updatedAt: "2026-11-23",
+    },
+    {
+      id: "art-3",
+      slug: "tips-transaksi-tetap-lancar-saat-wifi-toko-gangguan",
+      title: "Tips Transaksi Tetap Lancar Saat Internet Toko Sedang Gangguan",
+      category: "Tips Kasir",
+      thumbnailUrl: "",
+      excerpt:
+        "Manfaatkan Mode Offline PWA di KELOKRA agar pelayanan kasir tetap berjalan untuk pembayaran Tunai saat koneksi terputus.",
+      content:
+        "Gangguan sinyal WiFi atau kuota habis di jam ramai pelanggan sering membuat antrean kasir macet. Karena KELOKRA mendukung Progressive Web App (PWA) dan Mode Offline, kasir tetap dapat menyelesaikan transaksi Tunai walaupun koneksi internet terputus sementara.\n\nSetelah koneksi internet kembali menyala, cukup klik tombol Sync pada panel kiri bawah untuk menyinkronkan antrean transaksi lokal ke server Cloud.",
+      status: "PUBLISHED",
+      author: "Tim KELOKRA",
+      publishedAt: "2026-11-23",
+      updatedAt: "2026-11-23",
+    },
+  ],
+  faqs: [
+    {
+      id: "faq-1",
+      question: "Apa itu KELOKRA dan perangkat apa saja yang didukung?",
+      answer:
+        "KELOKRA adalah sistem kasir (POS) dan manajemen bisnis berbasis web cloud. Anda dapat membukanya dari Laptop/PC (Windows/Mac), Tablet, maupun Smartphone Android/iOS melalui browser modern (Chrome/Edge/Safari) dan mendukung printer thermal 58mm serta 80mm.",
+      category: "Umum",
+      visible: true,
+      order: 1,
+    },
+    {
+      id: "faq-2",
+      question: "Apakah data penjualan antar toko saling tercampur?",
+      answer:
+        "Tidak. Setiap toko memiliki ruang data (tenant) terisolasi masing-masing sehingga data produk, pelanggan, stok, dan laporan keuangan hanya dapat diakses oleh akun toko tersebut.",
+      category: "Keamanan",
+      visible: true,
+      order: 2,
+    },
+    {
+      id: "faq-3",
+      question: "Apakah kasir tetap bisa berjualan kalau internet tiba-tiba mati?",
+      answer:
+        "Bisa untuk pembayaran Tunai. Transaksi Tunai disimpan aman di antrean lokal browser dan dapat disinkronkan ke Cloud dengan menekan tombol Sync saat internet kembali aktif.",
+      category: "Penggunaan",
+      visible: true,
+      order: 3,
+    },
+    {
+      id: "faq-4",
+      question: "Bagaimana cara memesan atau mencoba KELOKRA?",
+      answer:
+        "Anda cukup klik tombol Order Sekarang atau Pilih Paket di website ini untuk langsung terhubung ke WhatsApp resmi kami (+62 851-8205-4649). Tim kami akan membantu konsultasi paket dan pembuatan akun toko Anda.",
+      category: "Pemesanan",
+      visible: true,
+      order: 4,
+    },
+    {
+      id: "faq-5",
+      question: "Apa perbedaan paket Owner + Kasir dan Owner Include Kasir?",
+      answer:
+        "Pada paket Owner + Kasir, Owner dan staf Kasir memiliki login masing-masing dengan pemisahan hak akses ketat. Pada paket Owner Include Kasir, satu akun Owner sekaligus mengakses layar kasir POS untuk usaha yang dioperasikan mandiri.",
+      category: "Paket",
+      visible: true,
+      order: 5,
+    },
+  ],
+  whatsapp: {
+    enabled: true,
+    phoneDisplay: "+62 851-8205-4649",
+    phoneDigits: "6285182054649",
+    generalMessage:
+      "Halo KELOKRA 👋\nSaya tertarik untuk menggunakan sistem kasir KELOKRA.\nSaya ingin mengetahui:\n1. Informasi paket dan harga.\n2. Fitur yang tersedia.\n3. Cara pemesanan dan penggunaan.\n\nMohon informasi lebih lanjut. Terima kasih.",
+    packageMessageTemplate:
+      "Halo KELOKRA 👋\nSaya tertarik memilih *{paket}* pada sistem kasir KELOKRA.\nMohon informasi rincian biaya, durasi langganan, dan cara aktivasi akunnya. Terima kasih.",
+    buttonLabels: {
+      navbar: "Order Sekarang",
+      hero: "Pesan KELOKRA",
+      feature: "Konsultasi Sekarang",
+      package: "Pilih Paket",
+      askPrice: "Tanyakan Harga",
+    },
+    positions: {
+      navbar: true,
+      hero: true,
+      footer: true,
+      floating: true,
+    },
+  },
+  seo: {
+    metaTitle: "KELOKRA — Sistem Kasir Pintar & Manajemen Usaha Berbasis Cloud",
+    metaDescription:
+      "Website resmi promosi KELOKRA. Sistem kasir POS modern dengan pencatatan transaksi, stok opname, QRIS & transfer, laporan laba rugi, cetak struk thermal, dan sinkronisasi cloud.",
+    keywords:
+      "KELOKRA, aplikasi kasir, sistem kasir POS, kasir UMKM, stok opname, laporan laba rugi, kasir QRIS, POS cloud Indonesia",
+    ogImageUrl: "/kelokra-logo.png",
+  },
+};
