@@ -109,9 +109,13 @@ export function mergeCmsDefaults(
     gallery: Array.isArray(partial.gallery)
       ? partial.gallery
       : DEFAULT_PROMO_CMS.gallery,
-    packages: Array.isArray(partial.packages)
-      ? partial.packages
-      : DEFAULT_PROMO_CMS.packages,
+    packages:
+      Array.isArray(partial.packages) &&
+      !partial.packages.some(
+        (p) => p.id === "pkg-include-kasir" && p.priceText === "Tanyakan Harga"
+      )
+        ? partial.packages
+        : DEFAULT_PROMO_CMS.packages,
     testimonials: Array.isArray(partial.testimonials)
       ? partial.testimonials
       : DEFAULT_PROMO_CMS.testimonials,
