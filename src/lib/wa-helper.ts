@@ -5,7 +5,7 @@ export function normalizeWaDigits(raw: string): string {
   if (digits.startsWith("0")) {
     digits = `62${digits.slice(1)}`;
   }
-  return digits || "6285182054649";
+  return digits || "6285764067575";
 }
 
 export function buildWhatsAppOrderUrl(

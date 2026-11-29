@@ -311,12 +311,24 @@ export function PublicShell({
                   <span>WhatsApp: {cms.whatsapp.phoneDisplay}</span>
                 </a>
               )}
-              {cms.site.contactEmail && (
-                <p className="flex items-center gap-2 text-slate-400">
-                  <Mail className="w-4 h-4 shrink-0" />
-                  <span>{cms.site.contactEmail}</span>
-                </p>
-              )}
+              <a
+                href={cms.site.socialInstagram || "https://instagram.com/kelokra.web.id"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-emerald-400 hover:underline font-semibold"
+              >
+                <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center font-extrabold text-[11px] border border-emerald-400/60 rounded">
+                  IG
+                </span>
+                <span>Instagram: @kelokra.web.id</span>
+              </a>
+              <a
+                href={`mailto:${cms.site.contactEmail || "kelokra@gmail.com"}`}
+                className="flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition"
+              >
+                <Mail className="w-4 h-4 shrink-0 text-emerald-400" />
+                <span>Gmail: {cms.site.contactEmail || "kelokra@gmail.com"}</span>
+              </a>
               {cms.site.contactAddress && (
                 <p className="flex items-center gap-2 text-slate-400">
                   <MapPin className="w-4 h-4 shrink-0" />

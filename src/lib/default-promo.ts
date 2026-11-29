@@ -15,7 +15,7 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     newsletterEnabled: true,
     contactEmail: "kelokra@gmail.com",
     contactAddress: "Indonesia • Layanan Cloud Online Seluruh Wilayah",
-    socialInstagram: "",
+    socialInstagram: "https://instagram.com/kelokra.web.id",
     socialTiktok: "",
     socialYoutube: "",
     footerNote: "KELOKRA — Kelola Bisnis Lebih Mudah. Sistem Kasir Pintar Multi-Tenant.",
@@ -429,7 +429,7 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       id: "faq-4",
       question: "Bagaimana cara memesan atau mencoba KELOKRA?",
       answer:
-        "Anda cukup klik tombol Order Sekarang atau Pilih Paket di website ini untuk langsung terhubung ke WhatsApp resmi kami (+62 851-8205-4649). Tim kami akan membantu konsultasi paket dan pembuatan akun toko Anda.",
+        "Anda cukup klik tombol Order Sekarang atau Pilih Paket di website ini untuk langsung terhubung ke WhatsApp resmi kami (085764067575). Anda juga dapat menghubungi kami melalui Instagram @kelokra.web.id atau email kelokra@gmail.com.",
       category: "Pemesanan",
       visible: true,
       order: 4,
@@ -446,8 +446,8 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
   ],
   whatsapp: {
     enabled: true,
-    phoneDisplay: "+62 851-8205-4649",
-    phoneDigits: "6285182054649",
+    phoneDisplay: "085764067575",
+    phoneDigits: "6285764067575",
     generalMessage:
       "Halo KELOKRA 👋\nSaya tertarik untuk menggunakan sistem kasir KELOKRA.\nSaya ingin mengetahui:\n1. Informasi paket dan harga.\n2. Fitur yang tersedia.\n3. Cara pemesanan dan penggunaan.\n\nMohon informasi lebih lanjut. Terima kasih.",
     packageMessageTemplate:

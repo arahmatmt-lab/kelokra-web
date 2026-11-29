@@ -44,12 +44,47 @@ export default async function KontakPage() {
               />
             </div>
 
-            <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-sm">
+            <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 text-sm">
+              <div className="flex items-start gap-3">
+                <MessageCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
+                <div>
+                  <p className="font-bold text-[#0F2933] dark:text-white">WhatsApp / Telepon</p>
+                  <a
+                    href="https://wa.me/6285764067575"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-emerald-600 hover:underline"
+                  >
+                    {cms.whatsapp.phoneDisplay || "085764067575"}
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="w-4 h-4 shrink-0 mt-1 inline-flex items-center justify-center rounded bg-emerald-500/15 text-emerald-600 font-extrabold text-[10px]">
+                  IG
+                </span>
+                <div>
+                  <p className="font-bold text-[#0F2933] dark:text-white">Instagram Resmi</p>
+                  <a
+                    href={cms.site.socialInstagram || "https://instagram.com/kelokra.web.id"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-emerald-600 hover:underline"
+                  >
+                    @kelokra.web.id
+                  </a>
+                </div>
+              </div>
               <div className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
                 <div>
-                  <p className="font-bold text-[#0F2933] dark:text-white">Email</p>
-                  <p className="text-xs text-slate-500">{cms.site.contactEmail}</p>
+                  <p className="font-bold text-[#0F2933] dark:text-white">Email / Gmail</p>
+                  <a
+                    href={`mailto:${cms.site.contactEmail || "kelokra@gmail.com"}`}
+                    className="text-xs font-semibold text-emerald-600 hover:underline"
+                  >
+                    {cms.site.contactEmail || "kelokra@gmail.com"}
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">

@@ -86,8 +86,11 @@ export function mergeCmsDefaults(
     return structuredClone(DEFAULT_PROMO_CMS);
   }
   const mergedSite = { ...DEFAULT_PROMO_CMS.site, ...(partial.site || {}) };
-  if (mergedSite.contactEmail === "halo@kelokra.web.id") {
+  if (!mergedSite.contactEmail || mergedSite.contactEmail === "halo@kelokra.web.id") {
     mergedSite.contactEmail = "kelokra@gmail.com";
+  }
+  if (!mergedSite.socialInstagram) {
+    mergedSite.socialInstagram = "https://instagram.com/kelokra.web.id";
   }
 
   const rawFeatures = Array.isArray(partial.features)
@@ -136,21 +139,40 @@ export function mergeCmsDefaults(
     articles: Array.isArray(partial.articles)
       ? partial.articles
       : DEFAULT_PROMO_CMS.articles,
-    faqs: Array.isArray(partial.faqs)
+    faqs: (Array.isArray(partial.faqs)
       ? partial.faqs
-      : DEFAULT_PROMO_CMS.faqs,
-    whatsapp: {
-      ...DEFAULT_PROMO_CMS.whatsapp,
-      ...(partial.whatsapp || {}),
-      buttonLabels: {
-        ...DEFAULT_PROMO_CMS.whatsapp.buttonLabels,
-        ...(partial.whatsapp?.buttonLabels || {}),
-      },
-      positions: {
-        ...DEFAULT_PROMO_CMS.whatsapp.positions,
-        ...(partial.whatsapp?.positions || {}),
-      },
-    },
+      : DEFAULT_PROMO_CMS.faqs
+    ).map((faq) => ({
+      ...faq,
+      answer: String(faq.answer || "").replace(
+        /\+62\s*851-8205-4649|085182054649|6285182054649/g,
+        "085764067575"
+      ),
+    })),
+    whatsapp: (() => {
+      const mergedWa = {
+        ...DEFAULT_PROMO_CMS.whatsapp,
+        ...(partial.whatsapp || {}),
+        buttonLabels: {
+          ...DEFAULT_PROMO_CMS.whatsapp.buttonLabels,
+          ...(partial.whatsapp?.buttonLabels || {}),
+        },
+        positions: {
+          ...DEFAULT_PROMO_CMS.whatsapp.positions,
+          ...(partial.whatsapp?.positions || {}),
+        },
+      };
+      if (
+        !mergedWa.phoneDigits ||
+        mergedWa.phoneDigits.includes("85182054649") ||
+        mergedWa.phoneDisplay.includes("851-8205-4649") ||
+        mergedWa.phoneDisplay.includes("85182054649")
+      ) {
+        mergedWa.phoneDisplay = "085764067575";
+        mergedWa.phoneDigits = "6285764067575";
+      }
+      return mergedWa;
+    })(),
     seo: { ...DEFAULT_PROMO_CMS.seo, ...(partial.seo || {}) },
   };
 }
