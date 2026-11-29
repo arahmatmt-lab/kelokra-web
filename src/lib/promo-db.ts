@@ -90,22 +90,36 @@ export function mergeCmsDefaults(
     mergedSite.contactEmail = "kelokra@gmail.com";
   }
 
+  const rawFeatures = Array.isArray(partial.features)
+    ? [...partial.features]
+    : [...DEFAULT_PROMO_CMS.features];
+  if (!rawFeatures.some((f) => f.id === "feat-kelokra-wash")) {
+    const washFeat = DEFAULT_PROMO_CMS.features.find(
+      (f) => f.id === "feat-kelokra-wash"
+    );
+    if (washFeat) rawFeatures.unshift(washFeat);
+  }
+
+  const mergedHome = {
+    ...DEFAULT_PROMO_CMS.home,
+    ...(partial.home || {}),
+    benefits: Array.isArray(partial.home?.benefits)
+      ? partial.home.benefits
+      : DEFAULT_PROMO_CMS.home.benefits,
+    stats: Array.isArray(partial.home?.stats)
+      ? partial.home.stats
+      : DEFAULT_PROMO_CMS.home.stats,
+  };
+  if (mergedHome.heroBadge === "Sistem Kasir Cloud & Mode Offline PWA") {
+    mergedHome.heroBadge = DEFAULT_PROMO_CMS.home.heroBadge;
+    mergedHome.heroSubtitle = DEFAULT_PROMO_CMS.home.heroSubtitle;
+  }
+
   return {
     site: mergedSite,
-    home: {
-      ...DEFAULT_PROMO_CMS.home,
-      ...(partial.home || {}),
-      benefits: Array.isArray(partial.home?.benefits)
-        ? partial.home.benefits
-        : DEFAULT_PROMO_CMS.home.benefits,
-      stats: Array.isArray(partial.home?.stats)
-        ? partial.home.stats
-        : DEFAULT_PROMO_CMS.home.stats,
-    },
+    home: mergedHome,
     about: { ...DEFAULT_PROMO_CMS.about, ...(partial.about || {}) },
-    features: Array.isArray(partial.features)
-      ? partial.features
-      : DEFAULT_PROMO_CMS.features,
+    features: rawFeatures,
     gallery: Array.isArray(partial.gallery)
       ? partial.gallery
       : DEFAULT_PROMO_CMS.gallery,

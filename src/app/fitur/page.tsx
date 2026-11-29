@@ -3,6 +3,7 @@ import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
+import { KelokraWashShowcase } from "@/components/public/KelokraWashShowcase";
 
 export const revalidate = 60;
 
@@ -17,15 +18,17 @@ export default async function FiturPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
         <div className="max-w-3xl space-y-3">
           <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">
-            Fitur Sistem Kasir KELOKRA
+            Fitur Sistem KELOKRA POS &amp; KELOKRA WASH
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F2933] dark:text-white">
-            Kemampuan Lengkap untuk Operasional Toko Modern
+            Kemampuan Lengkap untuk Toko, Usaha Jasa &amp; Laundry Modern
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Seluruh modul di bawah ini merupakan fitur nyata yang berjalan pada aplikasi kasir KELOKRA dan dapat digunakan dari Laptop maupun Smartphone.
+            Seluruh modul di bawah ini merupakan fitur nyata yang berjalan pada aplikasi <b>KELOKRA POS</b> dan <b>KELOKRA WASH (Khusus Laundry)</b> serta dapat digunakan dari Laptop maupun Smartphone.
           </p>
         </div>
+
+        <KelokraWashShowcase whatsapp={cms.whatsapp} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {activeFeatures.map((feat) => (

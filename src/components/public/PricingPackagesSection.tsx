@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Users } from "lucide-react";
+import { CheckCircle2, Users, Shirt, Store } from "lucide-react";
 import type { PricingPackage, WhatsAppSettings } from "@/types/promo";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 
@@ -29,47 +29,87 @@ export function PricingPackagesSection({
   sourcePrefix = "harga",
   showComparisonTable = true,
 }: PricingPackagesSectionProps) {
+  const [selectedSystem, setSelectedSystem] = useState<"POS" | "WASH">("POS");
   const [cashierCount, setCashierCount] = useState<number>(1);
   const extraCashiers = Math.max(0, cashierCount - 1);
+  const systemLabel =
+    selectedSystem === "WASH"
+      ? "KELOKRA WASH (Khusus Usaha Laundry)"
+      : "KELOKRA POS (Kasir Multi-Usaha)";
 
   return (
     <div className="space-y-8">
-      {/* Interactive Cashier Count Selector (+1/4 harga per extra cashier) */}
-      <div className="max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-slate-900 border border-emerald-500/30 space-y-3 text-center">
-        <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0F2933] dark:text-white">
-          <Users className="w-4 h-4 text-emerald-600" />
-          <span>
-            Pilih Jumlah Akun Kasir Toko Anda (Tambah Kasir Hanya +1/4 Harga):
-          </span>
+      {/* Product Selector (KELOKRA POS vs KELOKRA WASH Laundry) + Interactive Cashier Count Selector */}
+      <div className="max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-slate-900 border border-emerald-500/30 space-y-4 text-center">
+        <div className="space-y-2">
+          <p className="text-xs sm:text-sm font-extrabold text-[#0F2933] dark:text-white">
+            1. Pilih Produk Sistem Sesuai Jenis Usaha Anda:
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedSystem("POS")}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
+                selectedSystem === "POS"
+                  ? "bg-emerald-500 text-white shadow-sm"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-400"
+              }`}
+            >
+              <Store className="w-4 h-4" />
+              <span>KELOKRA POS (Kafe, Ritel, Barbershop, Bengkel)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedSystem("WASH")}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
+                selectedSystem === "WASH"
+                  ? "bg-sky-600 text-white shadow-sm"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400"
+              }`}
+            >
+              <Shirt className="w-4 h-4" />
+              <span>KELOKRA WASH (Khusus Usaha Laundry)</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {[
-            { count: 1, label: "1 Kasir Utama (Harga Dasar)" },
-            { count: 2, label: "2 Kasir (+1/4 Harga)" },
-            { count: 3, label: "3 Kasir (+2/4 Harga)" },
-            { count: 4, label: "4 Kasir (+3/4 Harga)" },
-          ].map((opt) => {
-            const active = cashierCount === opt.count;
-            return (
-              <button
-                key={opt.count}
-                type="button"
-                onClick={() => setCashierCount(opt.count)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
-                  active
-                    ? "bg-emerald-500 text-white shadow-sm"
-                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-400"
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
+        <div className="pt-2 border-t border-emerald-500/20 space-y-2">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0F2933] dark:text-white">
+            <Users className="w-4 h-4 text-emerald-600" />
+            <span>
+              2. Pilih Jumlah Akun Kasir (Tambah Kasir Hanya +1/4 Harga):
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {[
+              { count: 1, label: "1 Kasir Utama (Harga Dasar)" },
+              { count: 2, label: "2 Kasir (+1/4 Harga)" },
+              { count: 3, label: "3 Kasir (+2/4 Harga)" },
+              { count: 4, label: "4 Kasir (+3/4 Harga)" },
+            ].map((opt) => {
+              const active = cashierCount === opt.count;
+              return (
+                <button
+                  key={opt.count}
+                  type="button"
+                  onClick={() => setCashierCount(opt.count)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                    active
+                      ? "bg-[#0F2933] text-white shadow-sm"
+                      : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-400"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">
-          Semua paket sudah mendapatkan <b>Full Fitur 100%</b> +{" "}
+          Menampilkan harga paket untuk <b>{systemLabel}</b> • Sudah termasuk{" "}
+          <b>Full Fitur 100%</b> +{" "}
           <b>1 Akun Owner &amp; {cashierCount} Akun Kasir</b>
           {extraCashiers > 0
             ? ` (termasuk fitur Rekap Penjualan Kasir 1 s/d Kasir ${cashierCount} secara terpisah).`
@@ -92,10 +132,14 @@ export function PricingPackagesSection({
 
           const waPackageTitle =
             !pkg.askPriceOnly && totalNum
-              ? `${pkg.name} — 1 Owner + ${cashierCount} Kasir (Total: ${formatIDR(
+              ? `${
+                  selectedSystem === "WASH" ? "KELOKRA WASH (Laundry)" : "KELOKRA POS"
+                } • ${pkg.name} — 1 Owner + ${cashierCount} Kasir (Total: ${formatIDR(
                   totalNum
                 )})`
-              : pkg.name;
+              : `${
+                  selectedSystem === "WASH" ? "KELOKRA WASH (Laundry)" : "KELOKRA POS"
+                } • ${pkg.name}`;
 
           return (
             <div

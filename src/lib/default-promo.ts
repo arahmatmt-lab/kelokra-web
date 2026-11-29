@@ -21,10 +21,10 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     footerNote: "KELOKRA — Kelola Bisnis Lebih Mudah. Sistem Kasir Pintar Multi-Tenant.",
   },
   home: {
-    heroBadge: "Sistem Kasir Cloud & Mode Offline PWA",
+    heroBadge: "KELOKRA POS & KELOKRA WASH (Laundry) • Cloud & Mode Offline",
     heroTitle: "Kelola Penjualan, Stok & Laba Usaha Lebih Rapi dalam Satu Sistem Kasir",
     heroSubtitle:
-      "KELOKRA membantu pemilik usaha dan kasir mencatat transaksi lebih cepat, memantau stok opname, menerima pembayaran Tunai, QRIS, maupun Transfer, hingga membaca laporan laba rugi secara real-time dari Laptop maupun HP.",
+      "Hadir dengan KELOKRA POS (untuk Kafe, Ritel, Barbershop, Bengkel, Minimarket) dan KELOKRA WASH (Sistem Kasir Khusus Usaha Laundry Kiloan & Satuan). Pantau uang laci shift kasir, stok barang, dan laporan laba rugi langsung dari Laptop maupun HP.",
     heroSecondaryCta: "Lihat Fitur",
     benefitsTitle: "Mengapa Bisnis Memilih KELOKRA?",
     benefitsSubtitle:
@@ -97,6 +97,16 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       "Dikembangkan oleh tim pengembang KELOKRA dengan fokus pada keandalan operasional toko sehari-hari dan dukungan langsung via WhatsApp.",
   },
   features: [
+    {
+      id: "feat-kelokra-wash",
+      title: "KELOKRA WASH (Khusus Usaha Laundry)",
+      description:
+        "Solusi kasir khusus Laundry Kiloan, Satuan, Express & Setrika. Catat nota cucian, kirim nota ke WA pelanggan, rekap uang laci Kasir Pagi vs Sore, serta pantau stok deterjen & parfum.",
+      category: "KELOKRA WASH",
+      icon: "Sparkles",
+      active: true,
+      order: 0,
+    },
     {
       id: "feat-dashboard",
       title: "Dashboard Bisnis Real-Time",

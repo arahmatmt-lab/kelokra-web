@@ -5,6 +5,7 @@ import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 import { PricingPackagesSection } from "@/components/public/PricingPackagesSection";
+import { KelokraWashShowcase } from "@/components/public/KelokraWashShowcase";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { AppPreviewMockup } from "@/components/AppPreviewMockup";
 
@@ -82,11 +83,14 @@ export default async function HomePage() {
           <div className="lg:col-span-6 space-y-3">
             <AppPreviewMockup variant="dashboard" />
             <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
-              Preview antarmuka KELOKRA POS • Terhubung langsung dengan database Cloud & Mode Offline
+              Preview antarmuka KELOKRA • Tersedia untuk <b>KELOKRA POS</b> &amp; <b>KELOKRA WASH (Laundry)</b>
             </p>
           </div>
         </div>
       </section>
+
+      {/* KELOKRA WASH (Laundry) & KELOKRA POS Product Ecosystem Showcase */}
+      <KelokraWashShowcase whatsapp={cms.whatsapp} />
 
       {/* Benefits Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-10">
