@@ -21,11 +21,11 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     footerNote: "KELOKRA — Kelola Bisnis Lebih Mudah. Sistem Kasir Pintar Multi-Tenant.",
   },
   home: {
-    heroBadge: "KELOKRA POS & KELOKRA WASH (Laundry) • Cloud & Mode Offline",
+    heroBadge: "🎁 Promo Spesial: FREE 25 Hari Full Fitur • Cloud & Mode Offline",
     heroTitle: "Kelola Penjualan, Stok & Laba Usaha Lebih Rapi dalam Satu Sistem Kasir",
     heroSubtitle:
-      "Hadir dengan KELOKRA POS (untuk Kafe, Ritel, Barbershop, Bengkel, Minimarket) dan KELOKRA WASH (Sistem Kasir Khusus Usaha Laundry Kiloan & Satuan). Pantau uang laci shift kasir, stok barang, dan laporan laba rugi langsung dari Laptop maupun HP.",
-    heroSecondaryCta: "Lihat Fitur",
+      "Sistem kasir pintar berbasis Cloud & Offline PWA untuk toko, kafe, ritel, bengkel, barbershop, hingga usaha laundry. Coba GRATIS 25 Hari Full Fitur dan pantau uang laci serta laba rugi langsung dari Laptop maupun HP.",
+    heroSecondaryCta: "Lihat Produk",
     benefitsTitle: "Mengapa Bisnis Memilih KELOKRA?",
     benefitsSubtitle:
       "Dirancang sederhana untuk operasional harian kasir di toko, sekaligus lengkap untuk kontrol pemilik usaha dari mana saja.",
@@ -275,14 +275,15 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       id: "pkg-1-bulan",
       name: "Paket 1 Bulan",
       subtitle:
-        "Semua fitur aktif 100% tanpa dikunci (1 Akun Owner + 1 Akun Kasir Utama). Tambah kasir hanya +1/4 harga (+Rp 12.500/kasir).",
+        "Semua fitur aktif 100% tanpa dikunci (1 Akun Owner + 1 Akun Kasir Utama) + FREE 25 Hari Uji Coba. Tambah kasir hanya +1/4 harga (+Rp 12.500/kasir).",
       priceText: "Rp 50.000",
       billingPeriod: "Per 1 Bulan (~Rp 1.600/hari)",
       askPriceOnly: false,
       highlighted: false,
-      badgeText: "Promo Peluncuran • Full Fitur",
+      badgeText: "🎁 Free 25 Hari Uji Coba • Full Fitur",
       features: [
-        "Full Fitur 100% (Kafe, Ritel, Barbershop, Bengkel, Minimarket)",
+        "🎁 GRATIS 25 Hari Uji Coba Full Fitur untuk Pendaftar Baru",
+        "Full Fitur 100% (Kafe, Ritel, Barbershop, Bengkel, Minimarket / Laundry)",
         "Sudah termasuk 1 Akun Owner + 1 Akun Kasir Utama",
         "Tambah Kasir ke-2, ke-3 dst. cuma +1/4 harga (+Rp 12.500/bln)",
         "Rekap Penjualan per Kasir (Kasir 1 vs Kasir 2) & Manajemen Shift Laci",
@@ -297,13 +298,14 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       id: "pkg-6-bulan",
       name: "Paket 6 Bulan",
       subtitle:
-        "Bayar 5 bulan, aktif 6 bulan penuh! Sudah termasuk 1 Owner + 1 Kasir Utama. Tambah kasir hanya +1/4 harga (+Rp 62.500/6 bln).",
+        "Bayar 5 bulan, aktif 6 bulan penuh + FREE 25 Hari Uji Coba! Sudah termasuk 1 Owner + 1 Kasir Utama (+Rp 62.500/kasir tambahan).",
       priceText: "Rp 250.000",
       billingPeriod: "Per 6 Bulan (Gratis 1 Bulan / Hemat Rp 50.000)",
       askPriceOnly: false,
       highlighted: false,
-      badgeText: "Hemat 1 Bulan",
+      badgeText: "Hemat 1 Bulan + Free 25 Hari",
       features: [
+        "🎁 GRATIS 25 Hari Uji Coba Full Fitur untuk Pendaftar Baru",
         "Hemat Rp 50.000 (Bayar 5 Bulan, Aktif 6 Bulan Penuh)",
         "Sudah termasuk 1 Akun Owner + 1 Akun Kasir Utama (Full Fitur)",
         "Tambah Kasir ke-2, ke-3 dst. cuma +1/4 harga (+Rp 62.500/6 bln)",
@@ -319,13 +321,14 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       id: "pkg-1-tahun",
       name: "Paket 1 Tahun (12 Bulan)",
       subtitle:
-        "Bayar 10 bulan, aktif 12 bulan penuh! Sudah termasuk 1 Owner + 1 Kasir Utama. Tambah kasir hanya +1/4 harga (+Rp 125.000/thn).",
+        "Bayar 10 bulan, aktif 12 bulan penuh + FREE 25 Hari Uji Coba! Sudah termasuk 1 Owner + 1 Kasir Utama (+Rp 125.000/kasir tambahan).",
       priceText: "Rp 500.000",
       billingPeriod: "Per 1 Tahun (Gratis 2 Bulan / Hemat Rp 100.000)",
       askPriceOnly: false,
       highlighted: true,
-      badgeText: "Paling Hemat • Gratis 2 Bulan",
+      badgeText: "Paling Hemat • Free 25 Hari",
       features: [
+        "🎁 GRATIS 25 Hari Uji Coba Full Fitur untuk Pendaftar Baru",
         "Hemat Rp 100.000 (Bayar 10 Bulan, Aktif 12 Bulan Penuh)",
         "Sudah termasuk 1 Akun Owner + 1 Akun Kasir Utama (Full Fitur)",
         "Tambah Kasir ke-2, ke-3 dst. cuma +1/4 harga (+Rp 125.000/thn)",

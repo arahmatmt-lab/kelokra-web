@@ -5,13 +5,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.kelokra.web.id";
   const routes = [
     "",
-    "/fitur",
+    "/produk/pos",
+    "/produk/wash",
     "/harga",
     "/tentang",
     "/galeri",
     "/testimoni",
-    "/blog",
-    "/faq",
     "/kontak",
   ];
   return routes.map((route) => ({

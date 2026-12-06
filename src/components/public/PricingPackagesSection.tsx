@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Users, Shirt, Store } from "lucide-react";
+import { CheckCircle2, Users, Shirt, Store, Sparkles } from "lucide-react";
 import type { PricingPackage, WhatsAppSettings } from "@/types/promo";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 
@@ -10,6 +10,7 @@ interface PricingPackagesSectionProps {
   whatsapp: WhatsAppSettings;
   sourcePrefix?: string;
   showComparisonTable?: boolean;
+  initialSystem?: "POS" | "WASH";
 }
 
 function parseNumericIDR(priceText: string): number | null {
@@ -28,8 +29,9 @@ export function PricingPackagesSection({
   whatsapp,
   sourcePrefix = "harga",
   showComparisonTable = true,
+  initialSystem = "POS",
 }: PricingPackagesSectionProps) {
-  const [selectedSystem, setSelectedSystem] = useState<"POS" | "WASH">("POS");
+  const [selectedSystem, setSelectedSystem] = useState<"POS" | "WASH">(initialSystem);
   const [cashierCount, setCashierCount] = useState<number>(1);
   const extraCashiers = Math.max(0, cashierCount - 1);
   const systemLabel =
@@ -39,6 +41,29 @@ export function PricingPackagesSection({
 
   return (
     <div className="space-y-8">
+      {/* Banner Promo Free 25 Hari */}
+      <div className="rounded-3xl bg-gradient-to-r from-[#0F2933] via-[#133B49] to-emerald-800 text-white p-5 sm:p-7 border border-emerald-400/40 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-[#0F2933] text-[11px] font-extrabold uppercase tracking-wide">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Promo Spesial Pendaftar Baru</span>
+          </div>
+          <h3 className="text-lg sm:text-2xl font-extrabold">
+            🎁 FREE 25 Hari Uji Coba Full Fitur (Tanpa Biaya Setup!)
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-200 max-w-2xl">
+            Coba langsung <b>{systemLabel}</b> gratis selama <b>25 hari penuh</b> bersama tim kami. Cocok? Baru lanjut paket hemat mulai Rp 50.000/bulan.
+          </p>
+        </div>
+        <WhatsAppButton
+          whatsapp={whatsapp}
+          packageName={`Klaim Promo FREE 25 Hari — ${systemLabel}`}
+          label="Klaim Free 25 Hari"
+          source={`${sourcePrefix}_promo_free_25d`}
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 transition"
+        />
+      </div>
+
       {/* Product Selector (KELOKRA POS vs KELOKRA WASH Laundry) + Interactive Cashier Count Selector */}
       <div className="max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-slate-900 border border-emerald-500/30 space-y-4 text-center">
         <div className="space-y-2">

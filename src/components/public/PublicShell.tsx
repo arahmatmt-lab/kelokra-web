@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -13,20 +13,36 @@ import {
   MapPin,
   Wrench,
   CheckCircle2,
+  ChevronDown,
+  Store,
+  Shirt,
 } from "lucide-react";
 import type { PromoCmsContent } from "@/types/promo";
 import { buildWhatsAppOrderUrl, trackWaClickClient } from "@/lib/wa-helper";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 
+const PRODUCT_SUBMENU = [
+  {
+    href: "/produk/pos",
+    label: "KELOKRA POS",
+    desc: "Kasir Multi-Usaha (Kafe, Ritel, Barbershop, Bengkel)",
+    icon: "pos" as const,
+  },
+  {
+    href: "/produk/wash",
+    label: "KELOKRA WASH",
+    desc: "Sistem Kasir Khusus Usaha Laundry Kiloan & Satuan",
+    icon: "wash" as const,
+  },
+];
+
 const NAV_LINKS = [
   { href: "/", label: "Beranda", mobileLabel: "Beranda" },
   { href: "/tentang", label: "Tentang", mobileLabel: "Tentang Kami" },
-  { href: "/fitur", label: "Fitur", mobileLabel: "Fitur Sistem" },
+  { href: "/produk", label: "Produk", mobileLabel: "Produk Kami", hasDropdown: true },
   { href: "/galeri", label: "Galeri", mobileLabel: "Galeri Aplikasi" },
   { href: "/harga", label: "Harga", mobileLabel: "Harga / Paket" },
   { href: "/testimoni", label: "Testimoni", mobileLabel: "Testimoni" },
-  { href: "/blog", label: "Blog", mobileLabel: "Blog & Artikel" },
-  { href: "/faq", label: "FAQ", mobileLabel: "FAQ" },
   { href: "/kontak", label: "Kontak", mobileLabel: "Kontak" },
 ];
 
@@ -39,6 +55,9 @@ export function PublicShell({
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [productDropdownOpen, setProductDropdownOpen] = useState(false);
+  const [mobileProductOpen, setMobileProductOpen] = useState(true);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -48,7 +67,28 @@ export function PublicShell({
   useEffect(() => {
     setPendingHref(null);
     setMobileOpen(false);
+    setProductDropdownOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setProductDropdownOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProductDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -179,6 +219,82 @@ export function PublicShell({
 
           <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
             {NAV_LINKS.map((item) => {
+              if (item.hasDropdown) {
+                const productActive =
+                  pathname.startsWith("/produk") || pathname.startsWith("/fitur");
+                return (
+                  <div key={item.href} ref={dropdownRef} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setProductDropdownOpen((v) => !v)}
+                      aria-expanded={productDropdownOpen}
+                      aria-haspopup="menu"
+                      className={`whitespace-nowrap inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] font-semibold transition active:scale-95 ${
+                        productActive || productDropdownOpen
+                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold"
+                          : "text-slate-600 dark:text-slate-300 hover:text-[#0F2933] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform ${
+                          productDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {productDropdownOpen && (
+                      <div
+                        role="menu"
+                        className="absolute left-0 mt-2 w-80 rounded-2xl bg-white dark:bg-[#0F2933] border border-slate-200 dark:border-slate-700 shadow-xl p-2 space-y-1 z-50"
+                      >
+                        {PRODUCT_SUBMENU.map((sub) => {
+                          const subActive = pathname === sub.href;
+                          return (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              prefetch={true}
+                              onClick={() => {
+                                setProductDropdownOpen(false);
+                                if (pathname !== sub.href) setPendingHref(sub.href);
+                              }}
+                              className={`flex items-start gap-3 p-3 rounded-xl transition ${
+                                subActive
+                                  ? "bg-emerald-50 dark:bg-emerald-500/15"
+                                  : "hover:bg-slate-50 dark:hover:bg-slate-800/80"
+                              }`}
+                            >
+                              <div
+                                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                                  sub.icon === "wash"
+                                    ? "bg-sky-500/10 text-sky-600 dark:text-sky-400"
+                                    : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                }`}
+                              >
+                                {sub.icon === "wash" ? (
+                                  <Shirt className="w-4 h-4" />
+                                ) : (
+                                  <Store className="w-4 h-4" />
+                                )}
+                              </div>
+                              <div>
+                                <p className="text-xs font-extrabold text-[#0F2933] dark:text-white">
+                                  {sub.label}
+                                </p>
+                                <p className="text-[11px] text-slate-500 dark:text-slate-300 leading-snug mt-0.5">
+                                  {sub.desc}
+                                </p>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               const currentActive =
                 item.href === "/"
                   ? pathname === "/"
@@ -240,6 +356,58 @@ export function PublicShell({
         {mobileOpen && (
           <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#091B22] px-4 py-3 space-y-1 max-h-[80vh] overflow-y-auto shadow-lg">
             {NAV_LINKS.map((item) => {
+              if (item.hasDropdown) {
+                const productActive =
+                  pathname.startsWith("/produk") || pathname.startsWith("/fitur");
+                return (
+                  <div key={item.href} className="space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => setMobileProductOpen((v) => !v)}
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
+                        productActive
+                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold"
+                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      }`}
+                    >
+                      <span>{item.mobileLabel}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          mobileProductOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {mobileProductOpen && (
+                      <div className="pl-3 space-y-1">
+                        {PRODUCT_SUBMENU.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            prefetch={true}
+                            onClick={() => {
+                              if (pathname !== sub.href) setPendingHref(sub.href);
+                              setMobileOpen(false);
+                            }}
+                            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition ${
+                              pathname === sub.href
+                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            }`}
+                          >
+                            {sub.icon === "wash" ? (
+                              <Shirt className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                            ) : (
+                              <Store className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                            )}
+                            <span>{sub.label}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               const currentActive =
                 item.href === "/"
                   ? pathname === "/"
@@ -345,8 +513,8 @@ export function PublicShell({
               </p>
               <div className="flex flex-col space-y-2">
                 <Link href="/" className="hover:text-emerald-400 transition">Beranda</Link>
-                <Link href="/tentang" className="hover:text-emerald-400 transition">Tentang Kami</Link>
-                <Link href="/fitur" className="hover:text-emerald-400 transition">Fitur Sistem</Link>
+                <Link href="/produk/pos" className="hover:text-emerald-400 transition">KELOKRA POS</Link>
+                <Link href="/produk/wash" className="hover:text-emerald-400 transition">KELOKRA WASH</Link>
                 <Link href="/galeri" className="hover:text-emerald-400 transition">Galeri Aplikasi</Link>
                 <Link href="/harga" className="hover:text-emerald-400 transition">Harga / Paket</Link>
               </div>
@@ -356,9 +524,8 @@ export function PublicShell({
                 Informasi
               </p>
               <div className="flex flex-col space-y-2">
+                <Link href="/tentang" className="hover:text-emerald-400 transition">Tentang Kami</Link>
                 <Link href="/testimoni" className="hover:text-emerald-400 transition">Testimoni</Link>
-                <Link href="/blog" className="hover:text-emerald-400 transition">Blog & Artikel</Link>
-                <Link href="/faq" className="hover:text-emerald-400 transition">FAQ</Link>
                 <Link href="/kontak" className="hover:text-emerald-400 transition">Kontak</Link>
               </div>
             </div>

@@ -5,7 +5,6 @@ import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 import { PricingPackagesSection } from "@/components/public/PricingPackagesSection";
-import { KelokraWashShowcase } from "@/components/public/KelokraWashShowcase";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { AppPreviewMockup } from "@/components/AppPreviewMockup";
 
@@ -22,10 +21,6 @@ export default async function HomePage() {
   const visibleTestimonials = cms.testimonials
     .filter((t) => t.visible)
     .sort((a, b) => a.order - b.order);
-  const visibleFaqs = cms.faqs
-    .filter((f) => f.visible)
-    .sort((a, b) => a.order - b.order)
-    .slice(0, 4);
 
   return (
     <PublicShell cms={cms}>
@@ -56,12 +51,17 @@ export default async function HomePage() {
                 />
               )}
               <Link
-                href="/fitur"
+                href="/produk/pos"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-[#0F2933] dark:text-white font-bold text-sm transition"
               >
-                <span>{cms.home.heroSecondaryCta || "Lihat Fitur"}</span>
+                <span>Lihat Produk</span>
                 <ArrowRight className="w-4 h-4 text-emerald-500" />
               </Link>
+            </div>
+
+            <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300/70 dark:border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs font-bold">
+              <span>🎉 PROMO SPESIAL:</span>
+              <span>Gratis Uji Coba 25 Hari Full Fitur (Tanpa Syarat Ribet!)</span>
             </div>
 
             {cms.home.showStats && cms.home.stats.length > 0 && (
@@ -83,14 +83,11 @@ export default async function HomePage() {
           <div className="lg:col-span-6 space-y-3">
             <AppPreviewMockup variant="dashboard" />
             <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
-              Preview antarmuka KELOKRA • Tersedia untuk <b>KELOKRA POS</b> &amp; <b>KELOKRA WASH (Laundry)</b>
+              Preview antarmuka KELOKRA • Bisa dicoba <b>Gratis 25 Hari Full Fitur</b>
             </p>
           </div>
         </div>
       </section>
-
-      {/* KELOKRA WASH (Laundry) & KELOKRA POS Product Ecosystem Showcase */}
-      <KelokraWashShowcase whatsapp={cms.whatsapp} />
 
       {/* Benefits Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-10">
@@ -136,10 +133,10 @@ export default async function HomePage() {
               </h2>
             </div>
             <Link
-              href="/fitur"
+              href="/produk/pos"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-600 hover:underline shrink-0"
             >
-              <span>Lihat Semua Fitur ({activeFeatures.length})</span>
+              <span>Lihat Detail Produk ({activeFeatures.length} Modul)</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -240,39 +237,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Quick FAQ & Closing CTA */}
+      {/* Closing CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-12">
-        {visibleFaqs.length > 0 && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-extrabold text-[#0F2933] dark:text-white">
-                Pertanyaan Umum (FAQ)
-              </h2>
-              <Link
-                href="/faq"
-                className="text-xs sm:text-sm font-bold text-emerald-600 hover:underline"
-              >
-                Lihat Semua FAQ →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {visibleFaqs.map((f) => (
-                <div
-                  key={f.id}
-                  className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5"
-                >
-                  <h3 className="text-sm font-extrabold text-[#0F2933] dark:text-white">
-                    {f.question}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {f.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
         <div className="rounded-3xl bg-gradient-to-r from-[#0F2933] via-[#133B49] to-emerald-800 text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 max-w-xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold">

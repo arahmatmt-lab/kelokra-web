@@ -113,7 +113,10 @@ export function mergeCmsDefaults(
       ? partial.home.stats
       : DEFAULT_PROMO_CMS.home.stats,
   };
-  if (mergedHome.heroBadge === "Sistem Kasir Cloud & Mode Offline PWA") {
+  if (
+    mergedHome.heroBadge === "Sistem Kasir Cloud & Mode Offline PWA" ||
+    mergedHome.heroBadge === "KELOKRA POS & KELOKRA WASH (Laundry) • Cloud & Mode Offline"
+  ) {
     mergedHome.heroBadge = DEFAULT_PROMO_CMS.home.heroBadge;
     mergedHome.heroSubtitle = DEFAULT_PROMO_CMS.home.heroSubtitle;
   }
