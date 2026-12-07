@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   Zap,
   Smartphone,
+  Building2,
 } from "lucide-react";
 
 const ICON_MAP = {
@@ -37,6 +38,7 @@ const ICON_MAP = {
   CheckCircle2,
   Zap,
   Smartphone,
+  Building2,
 };
 
 export const AVAILABLE_ICON_NAMES = Object.keys(ICON_MAP);

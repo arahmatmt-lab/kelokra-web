@@ -102,6 +102,12 @@ export function mergeCmsDefaults(
     );
     if (washFeat) rawFeatures.unshift(washFeat);
   }
+  if (!rawFeatures.some((f) => f.id === "feat-kelokra-stay")) {
+    const stayFeat = DEFAULT_PROMO_CMS.features.find(
+      (f) => f.id === "feat-kelokra-stay"
+    );
+    if (stayFeat) rawFeatures.unshift(stayFeat);
+  }
 
   const mergedHome = {
     ...DEFAULT_PROMO_CMS.home,
@@ -115,10 +121,25 @@ export function mergeCmsDefaults(
   };
   if (
     mergedHome.heroBadge === "Sistem Kasir Cloud & Mode Offline PWA" ||
-    mergedHome.heroBadge === "KELOKRA POS & KELOKRA WASH (Laundry) • Cloud & Mode Offline"
+    mergedHome.heroBadge === "KELOKRA POS & KELOKRA WASH (Laundry) • Cloud & Mode Offline" ||
+    (mergedHome.heroBadge?.includes("FREE 25 Hari") && !mergedHome.heroBadge.includes("STAY"))
   ) {
     mergedHome.heroBadge = DEFAULT_PROMO_CMS.home.heroBadge;
     mergedHome.heroSubtitle = DEFAULT_PROMO_CMS.home.heroSubtitle;
+  }
+  if (
+    mergedHome.heroTitle &&
+    !mergedHome.heroTitle.includes("Kos") &&
+    (mergedHome.heroTitle.includes("Kelola Penjualan") || mergedHome.heroTitle.includes("KELOKRA"))
+  ) {
+    mergedHome.heroTitle = DEFAULT_PROMO_CMS.home.heroTitle;
+  }
+  if (
+    mergedSite.footerNote &&
+    !mergedSite.footerNote.includes("STAY") &&
+    mergedSite.footerNote.startsWith("KELOKRA —")
+  ) {
+    mergedSite.footerNote = DEFAULT_PROMO_CMS.site.footerNote;
   }
 
   return {

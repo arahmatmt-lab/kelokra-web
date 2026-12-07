@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.kelokra.web.id";
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.kelokra.web.id"
+  ).replace(/\/+$/, "");
   const routes = [
     "",
     "/produk/pos",
     "/produk/wash",
+    "/produk/stay",
     "/harga",
     "/tentang",
     "/galeri",

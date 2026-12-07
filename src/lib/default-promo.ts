@@ -5,7 +5,7 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     siteName: "KELOKRA",
     tagline: "Kelola Bisnis Lebih Mudah",
     logoUrl: "/kelokra-logo.png",
-    faviconUrl: "/kelokra-k-logo.png",
+    faviconUrl: "/icon-192.png",
     primaryColor: "#10B981",
     fontFamily: "Plus Jakarta Sans",
     darkModeAllowToggle: true,
@@ -18,13 +18,14 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     socialInstagram: "https://instagram.com/kelokra.web.id",
     socialTiktok: "",
     socialYoutube: "",
-    footerNote: "KELOKRA — Kelola Bisnis Lebih Mudah. Sistem Kasir Pintar Multi-Tenant.",
+    footerNote:
+      "KELOKRA — Kelola Bisnis Lebih Mudah. Ekosistem Cloud POS, Laundry (WASH), dan Manajemen Kos (STAY).",
   },
   home: {
-    heroBadge: "🎁 Promo Spesial: FREE 25 Hari Full Fitur • Cloud & Mode Offline",
-    heroTitle: "Kelola Penjualan, Stok & Laba Usaha Lebih Rapi dalam Satu Sistem Kasir",
+    heroBadge: "🎁 Promo Spesial: FREE 25 Hari Full Fitur • POS, WASH & STAY",
+    heroTitle: "Kelola Penjualan, Laundry, hingga Kos & Kontrakan Lebih Rapi dalam Ekosistem KELOKRA",
     heroSubtitle:
-      "Sistem kasir pintar berbasis Cloud & Offline PWA untuk toko, kafe, ritel, bengkel, barbershop, hingga usaha laundry. Coba GRATIS 25 Hari Full Fitur dan pantau uang laci serta laba rugi langsung dari Laptop maupun HP.",
+      "Platform bisnis cloud modern untuk Toko & Kafe (KELOKRA POS), Usaha Laundry (KELOKRA WASH), dan Manajemen Kos & Kontrakan (KELOKRA STAY). Coba GRATIS 25 Hari Full Fitur langsung dari Laptop maupun HP.",
     heroSecondaryCta: "Lihat Produk",
     benefitsTitle: "Mengapa Bisnis Memilih KELOKRA?",
     benefitsSubtitle:
@@ -97,6 +98,16 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       "Dikembangkan oleh tim pengembang KELOKRA dengan fokus pada keandalan operasional toko sehari-hari dan dukungan langsung via WhatsApp.",
   },
   features: [
+    {
+      id: "feat-kelokra-stay",
+      title: "KELOKRA STAY (Khusus Usaha Kos & Kontrakan)",
+      description:
+        "Solusi manajemen kos & kontrakan modern: peta kamar visual, check-in & E-Kontrak PDF, saklar listrik/air/WiFi fleksibel, status bayar per kamar/nama, Portal Anak Kos cetak PDF, & laporan laba bersih.",
+      category: "KELOKRA STAY",
+      icon: "Building2",
+      active: true,
+      order: 0,
+    },
     {
       id: "feat-kelokra-wash",
       title: "KELOKRA WASH (Khusus Usaha Laundry)",
@@ -470,11 +481,11 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     },
   },
   seo: {
-    metaTitle: "KELOKRA — Sistem Kasir Pintar & Manajemen Usaha Berbasis Cloud",
+    metaTitle: "KELOKRA — Sistem Kasir POS, Laundry (WASH) & Manajemen Kos (STAY) Cloud",
     metaDescription:
-      "Website resmi promosi KELOKRA. Sistem kasir POS modern dengan pencatatan transaksi, stok opname, QRIS & transfer, laporan laba rugi, cetak struk thermal, dan sinkronisasi cloud.",
+      "Website resmi KELOKRA. Ekosistem aplikasi cloud untuk Toko & Kafe (KELOKRA POS), Usaha Laundry (KELOKRA WASH), dan Manajemen Kos & Kontrakan (KELOKRA STAY). Gratis uji coba 25 hari full fitur.",
     keywords:
-      "KELOKRA, aplikasi kasir, sistem kasir POS, kasir UMKM, stok opname, laporan laba rugi, kasir QRIS, POS cloud Indonesia",
+      "KELOKRA, KELOKRA POS, KELOKRA WASH, KELOKRA STAY, aplikasi kasir, aplikasi laundry, aplikasi manajemen kos, sistem kasir POS, manajemen kontrakan, POS cloud Indonesia",
     ogImageUrl: "/kelokra-logo.png",
   },
 };

@@ -22,7 +22,7 @@ export default async function HargaPage() {
             Semua Fitur Aktif 100%, Pilih Durasi &amp; Jumlah Kasir Sesuai Usaha Anda
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Dapatkan <b>FREE 25 Hari Uji Coba Full Fitur</b> untuk pendaftar baru! Setelah cocok, mulai dari Rp 50.000/bulan (1 Owner + 1 Kasir) — tambah kasir hanya +1/4 harga (+25%).
+            Dapatkan <b>FREE 25 Hari Uji Coba Full Fitur</b> untuk pendaftar baru! Setelah cocok, <b>KELOKRA POS &amp; WASH</b> mulai Rp 50.000/bulan dan <b>KELOKRA STAY (Manajemen Kos)</b> mulai Rp 60.000/bulan (+Rp 10.000 di setiap paket) — tambah staf hanya +1/4 harga (+25%).
           </p>
         </div>
 

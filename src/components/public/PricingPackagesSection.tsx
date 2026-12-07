@@ -1,17 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Users, Shirt, Store, Sparkles } from "lucide-react";
+import {
+  CheckCircle2,
+  Users,
+  Shirt,
+  Store,
+  Building2,
+  Sparkles,
+} from "lucide-react";
 import type { PricingPackage, WhatsAppSettings } from "@/types/promo";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
+
+export type KelokraSystemType = "POS" | "WASH" | "STAY";
 
 interface PricingPackagesSectionProps {
   packages: PricingPackage[];
   whatsapp: WhatsAppSettings;
   sourcePrefix?: string;
   showComparisonTable?: boolean;
-  initialSystem?: "POS" | "WASH";
+  initialSystem?: KelokraSystemType;
 }
+
+const STAY_PACKAGE_SURCHARGE = 10000;
 
 function parseNumericIDR(priceText: string): number | null {
   const digits = priceText.replace(/[^0-9]/g, "");
@@ -24,6 +35,46 @@ function formatIDR(amount: number): string {
   return `Rp ${Math.round(amount).toLocaleString("id-ID")}`;
 }
 
+function getStayFeaturesForPackage(pkgName: string, addOnPerStaff: number): string[] {
+  const lower = pkgName.toLowerCase();
+  const extraStaffText = `Tambah Penjaga Kos ke-2, ke-3 dst. cuma +1/4 harga (+${formatIDR(addOnPerStaff)})`;
+  if (lower.includes("tahun") || lower.includes("12")) {
+    return [
+      "🎁 GRATIS 25 Hari Uji Coba Full Fitur untuk Pemilik Kos Baru",
+      "Full Fitur 100% Manajemen Kos, Residence & Kontrakan (Multi-Properti)",
+      "Sudah termasuk 1 Akun Pemilik Kos (Owner) + 1 Akun Penjaga Kos",
+      extraStaffText,
+      "Peta Kamar Visual, Check-in Cepat, Booking DP & Cetak E-Kontrak PDF",
+      "Saklar ON/OFF Listrik (kWh), Air (m³), WiFi & Iuran Fleksibel",
+      "Status Pembayaran Per Kamar & Per Nama Penyewa + Cetak Kuitansi PDF",
+      "Portal Anak Kos Publik (Penghuni Cek Status Bayar & Unduh PDF dari HP)",
+      "Pengingat WhatsApp 1-Klik, Komplain Kamar, Laba Bersih & Gratis Setup Awal",
+    ];
+  }
+  if (lower.includes("6")) {
+    return [
+      "🎁 GRATIS 25 Hari Uji Coba Full Fitur untuk Pemilik Kos Baru",
+      "Full Fitur 100% Manajemen Kos, Kontrakan & Tagihan Otomatis",
+      "Sudah termasuk 1 Akun Pemilik Kos (Owner) + 1 Akun Penjaga Kos",
+      extraStaffText,
+      "Peta Kamar Visual, Check-in, Perpanjangan, Pindah Kamar & Check-out Deposit",
+      "Saklar ON/OFF Utilitas Listrik (kWh), Air (m³), WiFi & Denda Telat",
+      "Portal Anak Kos Publik (Cek Status Bayar by Kamar/Nama + Cetak PDF)",
+      "Kirim Tagihan/Kuitansi WhatsApp 1-Klik & Laporan Laba Bersih Kos",
+    ];
+  }
+  return [
+    "🎁 GRATIS 25 Hari Uji Coba Full Fitur untuk Pemilik Kos Baru",
+    "Full Fitur 100% (Kos Putra/Putri, Kos Eksklusif, Residence & Kontrakan)",
+    "Sudah termasuk 1 Akun Pemilik Kos (Owner) + 1 Akun Penjaga Kos",
+    extraStaffText,
+    "Peta & Status Kamar Real-Time (Kosong, Terisi, Booking, Perbaikan)",
+    "Check-in, E-Kontrak PDF, Saklar Listrik/Air/WiFi & Tagihan Bulanan",
+    "Status Pembayaran Per Kamar & Nama Penyewa + Portal Anak Kos Cetak PDF",
+    "Kirim Nota WhatsApp 1-Klik, QRIS Kos, Transfer Bank & Laba Bersih Cloud",
+  ];
+}
+
 export function PricingPackagesSection({
   packages,
   whatsapp,
@@ -31,13 +82,64 @@ export function PricingPackagesSection({
   showComparisonTable = true,
   initialSystem = "POS",
 }: PricingPackagesSectionProps) {
-  const [selectedSystem, setSelectedSystem] = useState<"POS" | "WASH">(initialSystem);
+  const [selectedSystem, setSelectedSystem] =
+    useState<KelokraSystemType>(initialSystem);
   const [cashierCount, setCashierCount] = useState<number>(1);
   const extraCashiers = Math.max(0, cashierCount - 1);
+  const isStay = selectedSystem === "STAY";
+  const staffRoleLabel = isStay ? "Penjaga Kos" : "Kasir";
+  const staffRoleLower = isStay ? "penjaga kos" : "kasir";
+
   const systemLabel =
-    selectedSystem === "WASH"
+    selectedSystem === "STAY"
+      ? "KELOKRA STAY (Khusus Usaha Kos & Kontrakan)"
+      : selectedSystem === "WASH"
       ? "KELOKRA WASH (Khusus Usaha Laundry)"
       : "KELOKRA POS (Kasir Multi-Usaha)";
+
+  const startingMonthlyText = isStay ? "Rp 60.000/bulan" : "Rp 50.000/bulan";
+
+  const simRows = isStay
+    ? [
+        {
+          name: "Paket 1 Bulan",
+          base: 60000,
+          benefit: "Full Fitur (~Rp 2.000/hari) + Portal Anak Kos PDF",
+          highlight: false,
+        },
+        {
+          name: "Paket 6 Bulan",
+          base: 260000,
+          benefit: "Hemat Rp 100.000 dibanding bayar bulanan",
+          highlight: false,
+        },
+        {
+          name: "Paket 1 Tahun ⭐",
+          base: 510000,
+          benefit: "Hemat Rp 210.000 + Gratis Bantu Input Kamar",
+          highlight: true,
+        },
+      ]
+    : [
+        {
+          name: "Paket 1 Bulan",
+          base: 50000,
+          benefit: "Full Fitur (~Rp 1.600/hari)",
+          highlight: false,
+        },
+        {
+          name: "Paket 6 Bulan",
+          base: 250000,
+          benefit: "Gratis 1 Bulan (Hemat Rp 50.000)",
+          highlight: false,
+        },
+        {
+          name: "Paket 1 Tahun ⭐",
+          base: 500000,
+          benefit: "Gratis 2 Bulan (Hemat Rp 100.000)",
+          highlight: true,
+        },
+      ];
 
   return (
     <div className="space-y-8">
@@ -52,7 +154,9 @@ export function PricingPackagesSection({
             🎁 FREE 25 Hari Uji Coba Full Fitur (Tanpa Biaya Setup!)
           </h3>
           <p className="text-xs sm:text-sm text-slate-200 max-w-2xl">
-            Coba langsung <b>{systemLabel}</b> gratis selama <b>25 hari penuh</b> bersama tim kami. Cocok? Baru lanjut paket hemat mulai Rp 50.000/bulan.
+            Coba langsung <b>{systemLabel}</b> gratis selama <b>25 hari penuh</b>{" "}
+            bersama tim kami. Cocok? Baru lanjut paket hemat mulai{" "}
+            <b>{startingMonthlyText}</b>.
           </p>
         </div>
         <WhatsAppButton
@@ -64,8 +168,8 @@ export function PricingPackagesSection({
         />
       </div>
 
-      {/* Product Selector (KELOKRA POS vs KELOKRA WASH Laundry) + Interactive Cashier Count Selector */}
-      <div className="max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-slate-900 border border-emerald-500/30 space-y-4 text-center">
+      {/* Product Selector (KELOKRA POS vs KELOKRA WASH vs KELOKRA STAY) + Interactive Staff Count Selector */}
+      <div className="max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl bg-emerald-50/70 dark:bg-slate-900 border border-emerald-500/30 space-y-4 text-center">
         <div className="space-y-2">
           <p className="text-xs sm:text-sm font-extrabold text-[#0F2933] dark:text-white">
             1. Pilih Produk Sistem Sesuai Jenis Usaha Anda:
@@ -81,7 +185,7 @@ export function PricingPackagesSection({
               }`}
             >
               <Store className="w-4 h-4" />
-              <span>KELOKRA POS (Kafe, Ritel, Barbershop, Bengkel)</span>
+              <span>KELOKRA POS (Multi-Usaha)</span>
             </button>
             <button
               type="button"
@@ -93,7 +197,28 @@ export function PricingPackagesSection({
               }`}
             >
               <Shirt className="w-4 h-4" />
-              <span>KELOKRA WASH (Khusus Usaha Laundry)</span>
+              <span>KELOKRA WASH (Laundry)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedSystem("STAY")}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
+                selectedSystem === "STAY"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400"
+              }`}
+            >
+              <Building2 className="w-4 h-4" />
+              <span>KELOKRA STAY (Kos &amp; Kontrakan)</span>
+              <span
+                className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase ${
+                  selectedSystem === "STAY"
+                    ? "bg-white/20 text-white"
+                    : "bg-indigo-100 text-indigo-700"
+                }`}
+              >
+                Baru
+              </span>
             </button>
           </div>
         </div>
@@ -102,16 +227,17 @@ export function PricingPackagesSection({
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0F2933] dark:text-white">
             <Users className="w-4 h-4 text-emerald-600" />
             <span>
-              2. Pilih Jumlah Akun Kasir (Tambah Kasir Hanya +1/4 Harga):
+              2. Pilih Jumlah Akun {staffRoleLabel} (Tambah {staffRoleLabel} Hanya
+              +1/4 Harga):
             </span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2">
             {[
-              { count: 1, label: "1 Kasir Utama (Harga Dasar)" },
-              { count: 2, label: "2 Kasir (+1/4 Harga)" },
-              { count: 3, label: "3 Kasir (+2/4 Harga)" },
-              { count: 4, label: "4 Kasir (+3/4 Harga)" },
+              { count: 1, label: `1 ${staffRoleLabel} Utama (Harga Dasar)` },
+              { count: 2, label: `2 ${staffRoleLabel} (+1/4 Harga)` },
+              { count: 3, label: `3 ${staffRoleLabel} (+2/4 Harga)` },
+              { count: 4, label: `4 ${staffRoleLabel} (+3/4 Harga)` },
             ].map((opt) => {
               const active = cashierCount === opt.count;
               return (
@@ -135,8 +261,13 @@ export function PricingPackagesSection({
         <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">
           Menampilkan harga paket untuk <b>{systemLabel}</b> • Sudah termasuk{" "}
           <b>Full Fitur 100%</b> +{" "}
-          <b>1 Akun Owner &amp; {cashierCount} Akun Kasir</b>
-          {extraCashiers > 0
+          <b>
+            1 Akun {isStay ? "Pemilik Kos" : "Owner"} &amp; {cashierCount} Akun{" "}
+            {staffRoleLabel}
+          </b>
+          {isStay
+            ? " (termasuk Portal Anak Kos Cetak PDF, E-Kontrak PDF, & Saklar Utilitas Listrik/Air)."
+            : extraCashiers > 0
             ? ` (termasuk fitur Rekap Penjualan Kasir 1 s/d Kasir ${cashierCount} secara terpisah).`
             : "."}
         </p>
@@ -145,7 +276,10 @@ export function PricingPackagesSection({
       {/* Pricing Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {packages.map((pkg) => {
-          const baseNum = parseNumericIDR(pkg.priceText);
+          const rawBaseNum = parseNumericIDR(pkg.priceText);
+          const baseNum = rawBaseNum
+            ? rawBaseNum + (isStay ? STAY_PACKAGE_SURCHARGE : 0)
+            : null;
           const addOnPerCashier = baseNum ? Math.round(baseNum * 0.25) : 0;
           const totalAddOn = addOnPerCashier * extraCashiers;
           const totalNum = baseNum ? baseNum + totalAddOn : null;
@@ -155,16 +289,31 @@ export function PricingPackagesSection({
             ? formatIDR(totalNum)
             : pkg.priceText;
 
+          const displayedFeatures = isStay
+            ? getStayFeaturesForPackage(pkg.name, addOnPerCashier)
+            : pkg.features;
+
+          const displayedSubtitle = isStay
+            ? `Full fitur manajemen kos, kontrakan & Portal Anak Kos PDF (1 Pemilik Kos + 1 Penjaga Kos) + FREE 25 Hari Uji Coba. Tambah penjaga kos hanya +1/4 harga (+${formatIDR(
+                addOnPerCashier
+              )}).`
+            : pkg.subtitle;
+
+          const systemTitleForWa =
+            selectedSystem === "STAY"
+              ? "KELOKRA STAY (Manajemen Kos)"
+              : selectedSystem === "WASH"
+              ? "KELOKRA WASH (Laundry)"
+              : "KELOKRA POS";
+
           const waPackageTitle =
             !pkg.askPriceOnly && totalNum
-              ? `${
-                  selectedSystem === "WASH" ? "KELOKRA WASH (Laundry)" : "KELOKRA POS"
-                } • ${pkg.name} — 1 Owner + ${cashierCount} Kasir (Total: ${formatIDR(
+              ? `${systemTitleForWa} • ${pkg.name} — 1 ${
+                  isStay ? "Pemilik Kos" : "Owner"
+                } + ${cashierCount} ${staffRoleLabel} (Total: ${formatIDR(
                   totalNum
                 )})`
-              : `${
-                  selectedSystem === "WASH" ? "KELOKRA WASH (Laundry)" : "KELOKRA POS"
-                } • ${pkg.name}`;
+              : `${systemTitleForWa} • ${pkg.name}`;
 
           return (
             <div
@@ -181,10 +330,18 @@ export function PricingPackagesSection({
                     className={`inline-block px-3 py-1 rounded-full text-[11px] font-bold ${
                       pkg.highlighted
                         ? "bg-emerald-500 text-white"
+                        : isStay
+                        ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
                         : "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
                     }`}
                   >
-                    {pkg.badgeText}
+                    {isStay && pkg.name.toLowerCase().includes("6")
+                      ? "Hemat Rp 100rb + Free 25 Hari"
+                      : isStay &&
+                        (pkg.name.toLowerCase().includes("tahun") ||
+                          pkg.name.toLowerCase().includes("12"))
+                      ? "Hemat Rp 210rb • Free 25 Hari"
+                      : pkg.badgeText}
                   </span>
                 )}
                 <div>
@@ -196,11 +353,11 @@ export function PricingPackagesSection({
                         : "text-slate-500 dark:text-slate-400"
                     }`}
                   >
-                    {pkg.subtitle}
+                    {displayedSubtitle}
                   </p>
                 </div>
 
-                <div className="pt-2 pb-3 border-b border-current/10 space-y-1">
+                <div className="pt-2 pb-3 border-b border-slate-200/20 space-y-1">
                   <p className="text-2xl sm:text-3xl font-extrabold text-emerald-500">
                     {displayedPrice}
                   </p>
@@ -209,12 +366,21 @@ export function PricingPackagesSection({
                       pkg.highlighted ? "text-slate-300" : "text-slate-500"
                     }`}
                   >
-                    Masa Layanan: {pkg.billingPeriod}
+                    Masa Layanan:{" "}
+                    {isStay && pkg.name.toLowerCase().includes("1 bulan")
+                      ? "Per 1 Bulan (~Rp 2.000/hari)"
+                      : isStay && pkg.name.toLowerCase().includes("6")
+                      ? "Per 6 Bulan (Hemat Rp 100.000 dibanding bulanan)"
+                      : isStay &&
+                        (pkg.name.toLowerCase().includes("tahun") ||
+                          pkg.name.toLowerCase().includes("12"))
+                      ? "Per 1 Tahun (Hemat Rp 210.000 dibanding bulanan)"
+                      : pkg.billingPeriod}
                   </p>
                   {baseNum && extraCashiers > 0 && (
                     <p className="text-[11px] font-bold text-emerald-400">
-                      Harga dasar {formatIDR(baseNum)} + {extraCashiers} kasir
-                      tambahan ({formatIDR(totalAddOn)})
+                      Harga dasar {formatIDR(baseNum)} + {extraCashiers}{" "}
+                      {staffRoleLower} tambahan ({formatIDR(totalAddOn)})
                     </p>
                   )}
                   {baseNum && extraCashiers === 0 && (
@@ -223,14 +389,14 @@ export function PricingPackagesSection({
                         pkg.highlighted ? "text-emerald-300" : "text-emerald-600"
                       }`}
                     >
-                      Tambah kasir ke-2 hanya +{formatIDR(addOnPerCashier)}{" "}
-                      (+1/4 harga)
+                      Tambah {staffRoleLower} ke-2 hanya +
+                      {formatIDR(addOnPerCashier)} (+1/4 harga)
                     </p>
                   )}
                 </div>
 
                 <ul className="space-y-2.5 text-xs sm:text-sm">
-                  {pkg.features.map((ft, idx) => (
+                  {displayedFeatures.map((ft, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{ft}</span>
@@ -245,12 +411,14 @@ export function PricingPackagesSection({
                 label={
                   pkg.askPriceOnly
                     ? whatsapp.buttonLabels.askPrice
-                    : `${whatsapp.buttonLabels.package} (${cashierCount} Kasir)`
+                    : `${whatsapp.buttonLabels.package} (${cashierCount} ${staffRoleLabel})`
                 }
-                source={`${sourcePrefix}_${pkg.id}`}
+                source={`${sourcePrefix}_${selectedSystem.toLowerCase()}_${pkg.id}`}
                 className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm transition ${
                   pkg.highlighted
                     ? "bg-emerald-500 hover:bg-emerald-600 text-white"
+                    : isStay
+                    ? "bg-indigo-600 hover:bg-indigo-700 text-white"
                     : "bg-[#0F2933] hover:bg-[#091B22] text-white"
                 }`}
               />
@@ -259,15 +427,17 @@ export function PricingPackagesSection({
         })}
       </div>
 
-      {/* Summary Table of Base Price vs Extra Cashiers */}
+      {/* Summary Table of Base Price vs Extra Staff */}
       {showComparisonTable && (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
           <div>
             <h3 className="text-base sm:text-lg font-extrabold text-[#0F2933] dark:text-white">
-              Tabel Simulasi Harga &amp; Tambahan Akun Kasir (+1/4 Harga)
+              Tabel Simulasi Harga {selectedSystem === "STAY" ? "KELOKRA STAY" : selectedSystem === "WASH" ? "KELOKRA WASH" : "KELOKRA POS"} &amp; Tambahan Akun {staffRoleLabel} (+1/4 Harga)
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Setiap penambahan 1 akun kasir cukup menambah 1/4 (25%) dari harga paket dasar — cocok untuk toko dengan beberapa meja kasir atau pembagian Shift Pagi &amp; Malam.
+              {isStay
+                ? "Paket KELOKRA STAY mulai Rp 60.000/bulan (+Rp 10.000 di setiap paket dengan modul khusus Kos, E-Kontrak PDF, Saklar Utilitas Listrik/Air, & Portal Anak Kos). Tambah 1 akun Penjaga Kos cukup +1/4 (25%) harga dasar."
+                : "Setiap penambahan 1 akun kasir cukup menambah 1/4 (25%) dari harga paket dasar — cocok untuk toko dengan beberapa meja kasir atau pembagian Shift Pagi & Malam."}
             </p>
           </div>
 
@@ -276,74 +446,56 @@ export function PricingPackagesSection({
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-bold uppercase text-[11px]">
                   <th className="py-3 px-3">Durasi Langganan</th>
-                  <th className="py-3 px-3">1 Owner + 1 Kasir (Dasar)</th>
-                  <th className="py-3 px-3">Biaya Tambah per 1 Kasir (+1/4)</th>
-                  <th className="py-3 px-3">Total 2 Kasir (Kasir 1 &amp; 2)</th>
-                  <th className="py-3 px-3">Total 3 Kasir</th>
+                  <th className="py-3 px-3">
+                    1 {isStay ? "Pemilik" : "Owner"} + 1 {staffRoleLabel} (Dasar)
+                  </th>
+                  <th className="py-3 px-3">
+                    Tambah per 1 {staffRoleLabel} (+1/4)
+                  </th>
+                  <th className="py-3 px-3">Total 2 {staffRoleLabel}</th>
+                  <th className="py-3 px-3">Total 3 {staffRoleLabel}</th>
                   <th className="py-3 px-3">Keuntungan</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                <tr>
-                  <td className="py-3 px-3 font-extrabold text-[#0F2933] dark:text-white">
-                    Paket 1 Bulan
-                  </td>
-                  <td className="py-3 px-3 font-bold text-emerald-600">
-                    Rp 50.000
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
-                    +Rp 12.500 / kasir
-                  </td>
-                  <td className="py-3 px-3 font-bold text-[#0F2933] dark:text-white">
-                    Rp 62.500
-                  </td>
-                  <td className="py-3 px-3 font-bold text-[#0F2933] dark:text-white">
-                    Rp 75.000
-                  </td>
-                  <td className="py-3 px-3 text-xs text-slate-500">
-                    Full Fitur (~Rp 1.600/hari)
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-3 font-extrabold text-[#0F2933] dark:text-white">
-                    Paket 6 Bulan
-                  </td>
-                  <td className="py-3 px-3 font-bold text-emerald-600">
-                    Rp 250.000
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
-                    +Rp 62.500 / kasir
-                  </td>
-                  <td className="py-3 px-3 font-bold text-[#0F2933] dark:text-white">
-                    Rp 312.500
-                  </td>
-                  <td className="py-3 px-3 font-bold text-[#0F2933] dark:text-white">
-                    Rp 375.000
-                  </td>
-                  <td className="py-3 px-3 text-xs font-bold text-emerald-600">
-                    Gratis 1 Bulan (Hemat Rp 50.000)
-                  </td>
-                </tr>
-                <tr className="bg-emerald-50/50 dark:bg-emerald-950/20">
-                  <td className="py-3 px-3 font-extrabold text-[#0F2933] dark:text-white">
-                    Paket 1 Tahun ⭐
-                  </td>
-                  <td className="py-3 px-3 font-extrabold text-emerald-600">
-                    Rp 500.000
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
-                    +Rp 125.000 / kasir
-                  </td>
-                  <td className="py-3 px-3 font-extrabold text-[#0F2933] dark:text-white">
-                    Rp 625.000
-                  </td>
-                  <td className="py-3 px-3 font-extrabold text-[#0F2933] dark:text-white">
-                    Rp 750.000
-                  </td>
-                  <td className="py-3 px-3 text-xs font-bold text-emerald-600">
-                    Gratis 2 Bulan (Hemat Rp 100.000)
-                  </td>
-                </tr>
+                {simRows.map((row) => {
+                  const addon = Math.round(row.base * 0.25);
+                  return (
+                    <tr
+                      key={row.name}
+                      className={
+                        row.highlight
+                          ? "bg-emerald-50/50 dark:bg-emerald-950/20"
+                          : undefined
+                      }
+                    >
+                      <td className="py-3 px-3 font-extrabold text-[#0F2933] dark:text-white">
+                        {row.name}
+                      </td>
+                      <td className="py-3 px-3 font-extrabold text-emerald-600">
+                        {formatIDR(row.base)}
+                      </td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
+                        +{formatIDR(addon)} / {staffRoleLower}
+                      </td>
+                      <td className="py-3 px-3 font-bold text-[#0F2933] dark:text-white">
+                        {formatIDR(row.base + addon)}
+                      </td>
+                      <td className="py-3 px-3 font-bold text-[#0F2933] dark:text-white">
+                        {formatIDR(row.base + addon * 2)}
+                      </td>
+                      <td
+                        className={`py-3 px-3 text-xs ${
+                          row.highlight
+                            ? "font-bold text-emerald-600"
+                            : "text-slate-500"
+                        }`}
+                      >
+                        {row.benefit}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

@@ -16,6 +16,7 @@ import {
   ChevronDown,
   Store,
   Shirt,
+  Building2,
 } from "lucide-react";
 import type { PromoCmsContent } from "@/types/promo";
 import { buildWhatsAppOrderUrl, trackWaClickClient } from "@/lib/wa-helper";
@@ -33,6 +34,12 @@ const PRODUCT_SUBMENU = [
     label: "KELOKRA WASH",
     desc: "Sistem Kasir Khusus Usaha Laundry Kiloan & Satuan",
     icon: "wash" as const,
+  },
+  {
+    href: "/produk/stay",
+    label: "KELOKRA STAY",
+    desc: "Sistem Manajemen Kos, Kontrakan, Tagihan & Portal Penghuni",
+    icon: "stay" as const,
   },
 ];
 
@@ -269,19 +276,30 @@ export function PublicShell({
                                 className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
                                   sub.icon === "wash"
                                     ? "bg-sky-500/10 text-sky-600 dark:text-sky-400"
+                                    : sub.icon === "stay"
+                                    ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
                                     : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                                 }`}
                               >
                                 {sub.icon === "wash" ? (
                                   <Shirt className="w-4 h-4" />
+                                ) : sub.icon === "stay" ? (
+                                  <Building2 className="w-4 h-4" />
                                 ) : (
                                   <Store className="w-4 h-4" />
                                 )}
                               </div>
                               <div>
-                                <p className="text-xs font-extrabold text-[#0F2933] dark:text-white">
-                                  {sub.label}
-                                </p>
+                                <div className="flex items-center gap-1.5">
+                                  <p className="text-xs font-extrabold text-[#0F2933] dark:text-white">
+                                    {sub.label}
+                                  </p>
+                                  {sub.icon === "stay" && (
+                                    <span className="px-1.5 py-0.5 rounded-md bg-indigo-500 text-white text-[9px] font-extrabold uppercase">
+                                      Baru
+                                    </span>
+                                  )}
+                                </div>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-300 leading-snug mt-0.5">
                                   {sub.desc}
                                 </p>
@@ -396,10 +414,17 @@ export function PublicShell({
                           >
                             {sub.icon === "wash" ? (
                               <Shirt className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                            ) : sub.icon === "stay" ? (
+                              <Building2 className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                             ) : (
                               <Store className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                             )}
                             <span>{sub.label}</span>
+                            {sub.icon === "stay" && (
+                              <span className="px-1.5 py-0.5 rounded bg-indigo-500 text-white text-[9px] font-extrabold uppercase">
+                                Baru
+                              </span>
+                            )}
                           </Link>
                         ))}
                       </div>
@@ -515,6 +540,7 @@ export function PublicShell({
                 <Link href="/" className="hover:text-emerald-400 transition">Beranda</Link>
                 <Link href="/produk/pos" className="hover:text-emerald-400 transition">KELOKRA POS</Link>
                 <Link href="/produk/wash" className="hover:text-emerald-400 transition">KELOKRA WASH</Link>
+                <Link href="/produk/stay" className="hover:text-emerald-400 transition">KELOKRA STAY</Link>
                 <Link href="/galeri" className="hover:text-emerald-400 transition">Galeri Aplikasi</Link>
                 <Link href="/harga" className="hover:text-emerald-400 transition">Harga / Paket</Link>
               </div>
