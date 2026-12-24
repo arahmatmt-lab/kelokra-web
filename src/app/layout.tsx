@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { getPublicCmsContent } from "@/lib/promo-db";
-
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.kelokra.web.id"
-).replace(/\/+$/, "");
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -21,15 +18,42 @@ const inter = Inter({
 
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getPublicCmsContent();
+  const defaultTitle =
+    cms.seo.metaTitle || `${cms.site.siteName} — ${cms.site.tagline}`;
+  const ogImg =
+    !cms.seo.ogImageUrl || cms.seo.ogImageUrl === "/kelokra-logo.png"
+      ? DEFAULT_OG_IMAGE
+      : cms.seo.ogImageUrl;
+  const googleVerification =
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
   return {
     metadataBase: new URL(SITE_URL),
-    alternates: {
-      canonical: "/",
+    title: {
+      default: defaultTitle,
+      template: "%s | KELOKRA",
     },
-    title: cms.seo.metaTitle || `${cms.site.siteName} — ${cms.site.tagline}`,
     description: cms.seo.metaDescription,
     keywords: cms.seo.keywords,
+    authors: [{ name: "KELOKRA", url: SITE_URL }],
+    creator: "KELOKRA",
+    publisher: "KELOKRA",
+    category: "Business Software",
     manifest: "/manifest.json",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
     icons: {
       icon: [
         { url: "/favicon.ico", sizes: "any" },
@@ -51,11 +75,24 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       url: SITE_URL,
       siteName: "KELOKRA",
-      title: cms.seo.metaTitle,
+      title: defaultTitle,
       description: cms.seo.metaDescription,
-      images: cms.seo.ogImageUrl ? [cms.seo.ogImageUrl] : ["/kelokra-logo.png"],
+      images: [
+        {
+          url: ogImg,
+          width: 1200,
+          height: 630,
+          alt: "KELOKRA — Ekosistem Aplikasi Bisnis Cloud (POS, WASH & STAY)",
+        },
+      ],
       type: "website",
       locale: "id_ID",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: defaultTitle,
+      description: cms.seo.metaDescription,
+      images: [ogImg],
     },
   };
 }
@@ -76,22 +113,53 @@ export default async function RootLayout({
   const fontClass =
     cms.site.fontFamily === "Inter" ? inter.className : plusJakarta.className;
 
+  const waDigits = (cms.whatsapp.phoneDigits || "6285764067575").replace(
+    /\D/g,
+    ""
+  );
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "KELOKRA",
+        alternateName: ["KELOKRA POS", "KELOKRA WASH", "KELOKRA STAY"],
         url: SITE_URL,
-        logo: `${SITE_URL}/icon-512.png`,
+        description: cms.seo.metaDescription,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        email: cms.site.contactEmail || "kelokra@gmail.com",
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: waDigits ? `+${waDigits}` : "+6285764067575",
+            email: cms.site.contactEmail || "kelokra@gmail.com",
+            areaServed: "ID",
+            availableLanguage: ["Indonesian"],
+          },
+        ],
         sameAs: [
           cms.site.socialInstagram || "https://instagram.com/kelokra.web.id",
+          cms.site.socialTiktok,
+          cms.site.socialYoutube,
         ].filter(Boolean),
       },
       {
         "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
         name: "KELOKRA",
         url: SITE_URL,
+        inLanguage: "id-ID",
+        description: cms.seo.metaDescription,
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
       },
     ],
   };

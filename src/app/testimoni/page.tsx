@@ -1,19 +1,37 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Star, MessageSquareQuote } from "lucide-react";
 import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Testimoni Pengguna",
+  description:
+    "Ulasan dan pengalaman nyata pemilik usaha kafe, ritel, laundry, serta kos & kontrakan yang menggunakan ekosistem aplikasi KELOKRA.",
+  path: "/testimoni",
+  keywords: "testimoni KELOKRA, review aplikasi kasir KELOKRA, ulasan KELOKRA POS WASH STAY",
+});
 
 export default async function TestimoniPage() {
   const cms = await getPublicCmsContent();
   const visible = cms.testimonials
     .filter((t) => t.visible)
     .sort((a, b) => a.order - b.order);
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Testimoni", path: "/testimoni" },
+  ]);
 
   return (
     <PublicShell cms={cms}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
         <div className="max-w-2xl space-y-3">
           <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">

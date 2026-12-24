@@ -163,16 +163,26 @@ export function mergeCmsDefaults(
     articles: Array.isArray(partial.articles)
       ? partial.articles
       : DEFAULT_PROMO_CMS.articles,
-    faqs: (Array.isArray(partial.faqs)
-      ? partial.faqs
-      : DEFAULT_PROMO_CMS.faqs
-    ).map((faq) => ({
-      ...faq,
-      answer: String(faq.answer || "").replace(
-        /\+62\s*851-8205-4649|085182054649|6285182054649/g,
-        "085764067575"
-      ),
-    })),
+    faqs: (() => {
+      const mergedFaqs = (
+        Array.isArray(partial.faqs)
+          ? [...partial.faqs]
+          : [...DEFAULT_PROMO_CMS.faqs]
+      ).map((faq) => ({
+        ...faq,
+        answer: String(faq.answer || "").replace(
+          /\+62\s*851-8205-4649|085182054649|6285182054649/g,
+          "085764067575"
+        ),
+      }));
+      for (const extraId of ["faq-6", "faq-7"]) {
+        if (!mergedFaqs.some((f) => f.id === extraId)) {
+          const defFaq = DEFAULT_PROMO_CMS.faqs.find((f) => f.id === extraId);
+          if (defFaq) mergedFaqs.push(defFaq);
+        }
+      }
+      return mergedFaqs;
+    })(),
     whatsapp: (() => {
       const mergedWa = {
         ...DEFAULT_PROMO_CMS.whatsapp,
@@ -197,7 +207,22 @@ export function mergeCmsDefaults(
       }
       return mergedWa;
     })(),
-    seo: { ...DEFAULT_PROMO_CMS.seo, ...(partial.seo || {}) },
+    seo: (() => {
+      const mergedSeo = { ...DEFAULT_PROMO_CMS.seo, ...(partial.seo || {}) };
+      if (
+        !mergedSeo.metaTitle ||
+        mergedSeo.metaTitle ===
+          "KELOKRA — Sistem Kasir Pintar & Manajemen Usaha Berbasis Cloud"
+      ) {
+        mergedSeo.metaTitle = DEFAULT_PROMO_CMS.seo.metaTitle;
+        mergedSeo.metaDescription = DEFAULT_PROMO_CMS.seo.metaDescription;
+        mergedSeo.keywords = DEFAULT_PROMO_CMS.seo.keywords;
+      }
+      if (!mergedSeo.ogImageUrl || mergedSeo.ogImageUrl === "/kelokra-logo.png") {
+        mergedSeo.ogImageUrl = DEFAULT_PROMO_CMS.seo.ogImageUrl;
+      }
+      return mergedSeo;
+    })(),
   };
 }
 

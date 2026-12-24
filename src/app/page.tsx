@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,10 +14,25 @@ import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
 import { PricingPackagesSection } from "@/components/public/PricingPackagesSection";
+import { FaqAccordionClient } from "@/components/public/FaqAccordionClient";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { AppPreviewMockup } from "@/components/AppPreviewMockup";
+import { buildFaqJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublicCmsContent();
+  return buildPageMetadata({
+    absoluteTitle:
+      cms.seo.metaTitle ||
+      "KELOKRA — Sistem Kasir POS, Laundry (WASH) & Manajemen Kos (STAY) Cloud",
+    description: cms.seo.metaDescription,
+    path: "/",
+    keywords: cms.seo.keywords,
+    ogImage: cms.seo.ogImageUrl || "/og-image.png",
+  });
+}
 
 export default async function HomePage() {
   const cms = await getPublicCmsContent();
@@ -29,9 +45,19 @@ export default async function HomePage() {
   const visibleTestimonials = cms.testimonials
     .filter((t) => t.visible)
     .sort((a, b) => a.order - b.order);
+  const visibleFaqs = cms.faqs
+    .filter((f) => f.visible)
+    .sort((a, b) => a.order - b.order);
+  const faqJsonLd = buildFaqJsonLd(visibleFaqs);
 
   return (
     <PublicShell cms={cms}>
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-white dark:from-[#0F2933] dark:via-[#091B22] dark:to-[#091B22] border-b border-slate-100 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -392,6 +418,27 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
+        </section>
+      )}
+
+      {/* Pertanyaan Umum (FAQ) — Visibel & Sesuai Schema FAQPage */}
+      {visibleFaqs.length > 0 && (
+        <section
+          id="faq"
+          className="max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-4 space-y-8"
+        >
+          <div className="text-center space-y-2.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600">
+              Pertanyaan Umum (FAQ)
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2933] dark:text-white">
+              Hal yang Sering Ditanyakan Seputar KELOKRA
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Informasi singkat mengenai KELOKRA POS, KELOKRA WASH, KELOKRA STAY, harga paket, dan uji coba gratis 25 hari.
+            </p>
+          </div>
+          <FaqAccordionClient items={visibleFaqs} />
         </section>
       )}
 

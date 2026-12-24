@@ -457,6 +457,24 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       visible: true,
       order: 5,
     },
+    {
+      id: "faq-6",
+      question: "Apa beda KELOKRA POS, KELOKRA WASH, dan KELOKRA STAY?",
+      answer:
+        "KELOKRA POS adalah aplikasi kasir serbaguna untuk kafe, toko ritel, barbershop, bengkel, dan minimarket. KELOKRA WASH dirancang khusus untuk usaha laundry kiloan & satuan dengan tracking cucian dan nota WhatsApp otomatis. KELOKRA STAY adalah sistem manajemen kos & kontrakan dengan peta kamar, E-Kontrak PDF, saklar listrik/air/WiFi, serta Portal Anak Kos.",
+      category: "Produk",
+      visible: true,
+      order: 6,
+    },
+    {
+      id: "faq-7",
+      question: "Berapa harga langganan KELOKRA dan apakah ada uji coba gratis?",
+      answer:
+        "Semua produk KELOKRA mendapatkan GRATIS 25 Hari Uji Coba Full Fitur untuk pendaftar baru. Setelah masa uji coba, KELOKRA POS dan KELOKRA WASH mulai Rp 50.000/bulan (Rp 250.000/6 bulan, Rp 500.000/tahun), sedangkan KELOKRA STAY mulai Rp 60.000/bulan (Rp 260.000/6 bulan, Rp 510.000/tahun). Tambah akun staf hanya +1/4 harga dasar.",
+      category: "Harga",
+      visible: true,
+      order: 7,
+    },
   ],
   whatsapp: {
     enabled: true,
@@ -486,6 +504,6 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       "Website resmi KELOKRA. Ekosistem aplikasi cloud untuk Toko & Kafe (KELOKRA POS), Usaha Laundry (KELOKRA WASH), dan Manajemen Kos & Kontrakan (KELOKRA STAY). Gratis uji coba 25 hari full fitur.",
     keywords:
       "KELOKRA, KELOKRA POS, KELOKRA WASH, KELOKRA STAY, aplikasi kasir, aplikasi laundry, aplikasi manajemen kos, sistem kasir POS, manajemen kontrakan, POS cloud Indonesia",
-    ogImageUrl: "/kelokra-logo.png",
+    ogImageUrl: "/og-image.png",
   },
 };

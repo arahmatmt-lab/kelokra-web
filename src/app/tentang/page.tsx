@@ -1,16 +1,34 @@
 import React from "react";
+import type { Metadata } from "next";
 import { CheckCircle2, AlertCircle, Sparkles, Target } from "lucide-react";
 import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
 import { WhatsAppButton } from "@/components/public/WhatsAppButton";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
+export const metadata: Metadata = buildPageMetadata({
+  title: "Tentang Kami",
+  description:
+    "Kenali visi, misi, dan keunggulan platform cloud KELOKRA dalam membantu UMKM toko, kafe, laundry, serta pemilik kos & kontrakan di Indonesia.",
+  path: "/tentang",
+  keywords: "tentang KELOKRA, platform bisnis UMKM cloud, profil KELOKRA Indonesia",
+});
+
 export default async function TentangPage() {
   const cms = await getPublicCmsContent();
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Tentang Kami", path: "/tentang" },
+  ]);
 
   return (
     <PublicShell cms={cms}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
         <div className="space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
