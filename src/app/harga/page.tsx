@@ -10,10 +10,10 @@ export const revalidate = 60;
 export const metadata: Metadata = buildPageMetadata({
   title: "Harga & Paket Langganan",
   description:
-    "Daftar harga resmi KELOKRA POS & WASH mulai Rp 50.000/bulan dan KELOKRA STAY mulai Rp 60.000/bulan. Gratis uji coba 25 hari full fitur tanpa biaya setup, tambah staf hanya +1/4 harga.",
+    "Daftar harga resmi KELOKRA POS & WASH mulai Rp 50.000/bln, KELOKRA STAY mulai Rp 60.000/bln (gratis 25 hari), serta jasa pembuatan website (KELOKRA WEB) mulai Rp 500.000 via konsultasi WA.",
   path: "/harga",
   keywords:
-    "harga KELOKRA, biaya aplikasi kasir, harga software laundry, harga aplikasi kos, paket POS bulanan murah, kasir gratis uji coba 25 hari",
+    "harga KELOKRA, biaya aplikasi kasir, harga software laundry, harga aplikasi kos, harga jasa pembuatan website 500k, paket POS bulanan murah",
 });
 
 export default async function HargaPage() {
@@ -42,7 +42,7 @@ export default async function HargaPage() {
             Semua Fitur Aktif 100%, Pilih Durasi &amp; Jumlah Kasir Sesuai Usaha Anda
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Dapatkan <b>FREE 25 Hari Uji Coba Full Fitur</b> untuk pendaftar baru! Setelah cocok, <b>KELOKRA POS &amp; WASH</b> mulai Rp 50.000/bulan dan <b>KELOKRA STAY (Manajemen Kos)</b> mulai Rp 60.000/bulan (+Rp 10.000 di setiap paket) — tambah staf hanya +1/4 harga (+25%).
+            Dapatkan <b>FREE 25 Hari Uji Coba Full Fitur</b> untuk aplikasi cloud! <b>KELOKRA POS &amp; WASH</b> mulai Rp 50.000/bulan, <b>KELOKRA STAY</b> mulai Rp 60.000/bulan (+1/4 harga per staf tambahan), dan <b>Jasa Pembuatan Website (KELOKRA WEB)</b> mulai <b>Rp 500.000</b> (konsultasi harga via WA).
           </p>
         </div>
 

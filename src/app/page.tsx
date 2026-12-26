@@ -9,6 +9,7 @@ import {
   Store,
   Shirt,
   Building2,
+  Globe,
 } from "lucide-react";
 import { getPublicCmsContent } from "@/lib/promo-db";
 import { PublicShell } from "@/components/public/PublicShell";
@@ -123,31 +124,31 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Ekosistem 3 Produk KELOKRA (POS, WASH, STAY) */}
+      {/* Ekosistem 4 Produk & Layanan KELOKRA (POS, WASH, STAY, WEB) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Ekosistem Produk KELOKRA</span>
+            <span>Ekosistem Produk &amp; Layanan KELOKRA</span>
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2933] dark:text-white">
-            3 Sistem Cloud Khusus Sesuai Jenis Bisnis Anda
+            4 Solusi Digital untuk Bisnis Anda
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Semua produk bisa dicoba <b>GRATIS 25 Hari Full Fitur</b> — pilih sistem yang paling pas untuk usaha Anda hari ini.
+            Aplikasi cloud bisa dicoba <b>GRATIS 25 Hari Full Fitur</b> — tersedia juga <b>jasa pembuatan website</b> mulai <b>Rp 500.000</b> dengan konsultasi harga via WhatsApp.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
           {/* Card 1: KELOKRA POS */}
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 shadow-sm transition flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+              <div className="flex items-center justify-between gap-2">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
                   <Store className="w-6 h-6" />
                 </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
-                  Mulai Rp 50.000/bln
+                <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold whitespace-nowrap">
+                  Mulai Rp 50rb/bln
                 </span>
               </div>
               <div>
@@ -174,9 +175,9 @@ export default async function HomePage() {
             </div>
             <Link
               href="/produk/pos"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm transition"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm transition"
             >
-              <span>Lihat Detail KELOKRA POS</span>
+              <span>Detail KELOKRA POS</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -184,12 +185,12 @@ export default async function HomePage() {
           {/* Card 2: KELOKRA WASH */}
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 shadow-sm transition flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 flex items-center justify-center">
+              <div className="flex items-center justify-between gap-2">
+                <div className="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0">
                   <Shirt className="w-6 h-6" />
                 </div>
-                <span className="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-extrabold">
-                  Mulai Rp 50.000/bln
+                <span className="px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-extrabold whitespace-nowrap">
+                  Mulai Rp 50rb/bln
                 </span>
               </div>
               <div>
@@ -216,57 +217,99 @@ export default async function HomePage() {
             </div>
             <Link
               href="/produk/wash"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm transition"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm transition"
             >
-              <span>Lihat Detail KELOKRA WASH</span>
+              <span>Detail KELOKRA WASH</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* Card 3: KELOKRA STAY (Spotlight New Product) */}
-          <div className="p-6 rounded-3xl bg-[#0F2933] text-white border-2 border-indigo-400/60 shadow-xl ring-2 ring-indigo-500/20 flex flex-col justify-between space-y-5 relative overflow-hidden">
-            <div className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none" />
-            <div className="space-y-4 relative">
+          {/* Card 3: KELOKRA STAY */}
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shadow-sm transition flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                   <Building2 className="w-6 h-6" />
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="px-2.5 py-1 rounded-full bg-amber-400 text-[#0F2933] text-[10px] font-extrabold uppercase">
-                    Baru
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">
-                    Mulai Rp 60.000/bln
-                  </span>
-                </div>
+                <span className="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold whitespace-nowrap">
+                  Mulai Rp 60rb/bln
+                </span>
               </div>
               <div>
-                <h3 className="text-xl font-extrabold text-white">
+                <h3 className="text-xl font-extrabold text-[#0F2933] dark:text-white">
                   KELOKRA STAY
                 </h3>
-                <p className="text-xs font-semibold text-indigo-300 mt-0.5">
+                <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">
                   Khusus Kos Putra/Putri, Residence &amp; Kontrakan
                 </p>
               </div>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                Kelola peta kamar, check-in &amp; E-Kontrak PDF, saklar listrik/air/WiFi fleksibel, status bayar per kamar &amp; nama penyewa, plus <b>Portal Anak Kos (Cek Bayar &amp; Cetak PDF)</b>!
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Kelola peta kamar, check-in &amp; E-Kontrak PDF, saklar listrik/air/WiFi fleksibel, status bayar per kamar &amp; nama penyewa, plus <b>Portal Anak Kos (Cetak PDF)</b>.
               </p>
-              <ul className="space-y-1.5 text-xs text-slate-200">
+              <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Portal Anak Kos Publik: Cek Status &amp; Cetak PDF</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                  <span>Portal Anak Kos Publik: Cek Status &amp; PDF</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Saklar Listrik kWh / Air m³ / WiFi &amp; Pengingat WA</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                  <span>Saklar Listrik kWh / Air m³ / WiFi &amp; WA</span>
                 </li>
               </ul>
             </div>
             <Link
               href="/produk/stay"
-              className="relative w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md transition"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm transition"
             >
-              <span>Pelajari Promo KELOKRA STAY</span>
+              <span>Detail KELOKRA STAY</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Card 4: KELOKRA WEB (Spotlight New Service) */}
+          <div className="p-6 rounded-3xl bg-[#0F2933] text-white border-2 border-violet-400/60 shadow-xl ring-2 ring-violet-500/20 flex flex-col justify-between space-y-5 relative overflow-hidden">
+            <div className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-violet-500/25 blur-2xl pointer-events-none" />
+            <div className="space-y-4 relative">
+              <div className="flex items-center justify-between gap-2">
+                <div className="w-12 h-12 rounded-2xl bg-violet-500/20 border border-violet-400/30 text-violet-300 flex items-center justify-center shrink-0">
+                  <Globe className="w-6 h-6" />
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="px-2 py-0.5 rounded-full bg-amber-400 text-[#0F2933] text-[10px] font-extrabold uppercase">
+                    Baru
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold whitespace-nowrap">
+                    Mulai 500k
+                  </span>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-xl font-extrabold text-white">
+                  KELOKRA WEB
+                </h3>
+                <p className="text-xs font-semibold text-violet-300 mt-0.5">
+                  Jasa Pembuatan Website • Konsultasi Harga via WA
+                </p>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Butuh website untuk bisnis, UMKM, company profile, landing page, katalog, atau sistem custom? <b>Dimulai Rp 500.000 saja</b> — konsultasikan harga &amp; fitur via chat WA!
+              </p>
+              <ul className="space-y-1.5 text-xs text-slate-200">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Responsif HP &amp; Laptop + Integrasi WhatsApp</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Desain Modern, SEO Dasar &amp; Konsultasi Gratis</span>
+                </li>
+              </ul>
+            </div>
+            <Link
+              href="/produk/web"
+              className="relative w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold text-xs sm:text-sm shadow-md transition"
+            >
+              <span>Info Jasa Buat Website</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -362,7 +405,7 @@ export default async function HomePage() {
               Semua Fitur Aktif 100%, Pilih Durasi &amp; Jumlah Kasir
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              KELOKRA POS &amp; WASH mulai <b>Rp 50.000/bln</b> • KELOKRA STAY (Kos &amp; Kontrakan) mulai <b>Rp 60.000/bln</b> (+10rb/paket). Tambah akun staf hanya +1/4 harga!
+              KELOKRA POS &amp; WASH mulai <b>Rp 50.000/bln</b> • KELOKRA STAY mulai <b>Rp 60.000/bln</b> (+10rb/paket) • Jasa Pembuatan Website (<b>KELOKRA WEB</b>) mulai <b>Rp 500.000</b> (konsultasi harga via WA).
             </p>
           </div>
 
@@ -435,7 +478,7 @@ export default async function HomePage() {
               Hal yang Sering Ditanyakan Seputar KELOKRA
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Informasi singkat mengenai KELOKRA POS, KELOKRA WASH, KELOKRA STAY, harga paket, dan uji coba gratis 25 hari.
+              Informasi singkat mengenai KELOKRA POS, WASH, STAY, jasa pembuatan website (KELOKRA WEB), harga paket, dan uji coba gratis 25 hari.
             </p>
           </div>
           <FaqAccordionClient items={visibleFaqs} />

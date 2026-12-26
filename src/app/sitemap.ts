@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/produk/pos", changeFrequency: "weekly", priority: 0.9 },
     { path: "/produk/wash", changeFrequency: "weekly", priority: 0.9 },
     { path: "/produk/stay", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/produk/web", changeFrequency: "weekly", priority: 0.9 },
     { path: "/harga", changeFrequency: "weekly", priority: 0.9 },
     { path: "/tentang", changeFrequency: "monthly", priority: 0.7 },
     { path: "/galeri", changeFrequency: "monthly", priority: 0.7 },

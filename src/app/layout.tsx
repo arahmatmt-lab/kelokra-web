@@ -82,7 +82,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImg,
           width: 1200,
           height: 630,
-          alt: "KELOKRA — Ekosistem Aplikasi Bisnis Cloud (POS, WASH & STAY)",
+          alt: "KELOKRA — POS, WASH, STAY & Jasa Pembuatan Website (WEB)",
         },
       ],
       type: "website",
@@ -124,7 +124,12 @@ export default async function RootLayout({
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: "KELOKRA",
-        alternateName: ["KELOKRA POS", "KELOKRA WASH", "KELOKRA STAY"],
+        alternateName: [
+          "KELOKRA POS",
+          "KELOKRA WASH",
+          "KELOKRA STAY",
+          "KELOKRA WEB",
+        ],
         url: SITE_URL,
         description: cms.seo.metaDescription,
         logo: {

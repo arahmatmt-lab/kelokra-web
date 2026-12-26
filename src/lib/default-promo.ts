@@ -19,13 +19,13 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     socialTiktok: "",
     socialYoutube: "",
     footerNote:
-      "KELOKRA — Kelola Bisnis Lebih Mudah. Ekosistem Cloud POS, Laundry (WASH), dan Manajemen Kos (STAY).",
+      "KELOKRA — Kelola Bisnis Lebih Mudah. Ekosistem Cloud POS, Laundry (WASH), Manajemen Kos (STAY), dan Jasa Pembuatan Website (WEB).",
   },
   home: {
-    heroBadge: "🎁 Promo Spesial: FREE 25 Hari Full Fitur • POS, WASH & STAY",
-    heroTitle: "Kelola Penjualan, Laundry, hingga Kos & Kontrakan Lebih Rapi dalam Ekosistem KELOKRA",
+    heroBadge: "🎁 Promo: FREE 25 Hari POS, WASH & STAY • Jasa Website Mulai 500k",
+    heroTitle: "Kelola Penjualan, Laundry, Kos & Kontrakan, hingga Pembuatan Website Bisnis dalam Ekosistem KELOKRA",
     heroSubtitle:
-      "Platform bisnis cloud modern untuk Toko & Kafe (KELOKRA POS), Usaha Laundry (KELOKRA WASH), dan Manajemen Kos & Kontrakan (KELOKRA STAY). Coba GRATIS 25 Hari Full Fitur langsung dari Laptop maupun HP.",
+      "Platform bisnis cloud modern untuk Toko & Kafe (KELOKRA POS), Laundry (KELOKRA WASH), Manajemen Kos (KELOKRA STAY), serta Jasa Pembuatan Website (KELOKRA WEB) mulai Rp 500.000 — konsultasi harga langsung via WhatsApp.",
     heroSecondaryCta: "Lihat Produk",
     benefitsTitle: "Mengapa Bisnis Memilih KELOKRA?",
     benefitsSubtitle:
@@ -98,6 +98,16 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       "Dikembangkan oleh tim pengembang KELOKRA dengan fokus pada keandalan operasional toko sehari-hari dan dukungan langsung via WhatsApp.",
   },
   features: [
+    {
+      id: "feat-kelokra-web",
+      title: "KELOKRA WEB (Jasa Pembuatan Website)",
+      description:
+        "Jasa pembuatan website profesional untuk UMKM, company profile, landing page, katalog, hingga web custom. Mulai Rp 500.000 saja — konsultasi kebutuhan & harga via WhatsApp.",
+      category: "KELOKRA WEB",
+      icon: "Globe",
+      active: true,
+      order: 0,
+    },
     {
       id: "feat-kelokra-stay",
       title: "KELOKRA STAY (Khusus Usaha Kos & Kontrakan)",
@@ -459,9 +469,9 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     },
     {
       id: "faq-6",
-      question: "Apa beda KELOKRA POS, KELOKRA WASH, dan KELOKRA STAY?",
+      question: "Apa beda KELOKRA POS, KELOKRA WASH, KELOKRA STAY, dan KELOKRA WEB?",
       answer:
-        "KELOKRA POS adalah aplikasi kasir serbaguna untuk kafe, toko ritel, barbershop, bengkel, dan minimarket. KELOKRA WASH dirancang khusus untuk usaha laundry kiloan & satuan dengan tracking cucian dan nota WhatsApp otomatis. KELOKRA STAY adalah sistem manajemen kos & kontrakan dengan peta kamar, E-Kontrak PDF, saklar listrik/air/WiFi, serta Portal Anak Kos.",
+        "KELOKRA POS adalah aplikasi kasir serbaguna untuk kafe, toko ritel, barbershop, bengkel, dan minimarket. KELOKRA WASH dirancang khusus untuk usaha laundry kiloan & satuan dengan tracking cucian dan nota WhatsApp otomatis. KELOKRA STAY adalah sistem manajemen kos & kontrakan dengan peta kamar, E-Kontrak PDF, saklar listrik/air/WiFi, serta Portal Anak Kos. Sedangkan KELOKRA WEB adalah layanan jasa pembuatan website profesional mulai Rp 500.000 (landing page, company profile, katalog, hingga web custom).",
       category: "Produk",
       visible: true,
       order: 6,
@@ -470,10 +480,19 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
       id: "faq-7",
       question: "Berapa harga langganan KELOKRA dan apakah ada uji coba gratis?",
       answer:
-        "Semua produk KELOKRA mendapatkan GRATIS 25 Hari Uji Coba Full Fitur untuk pendaftar baru. Setelah masa uji coba, KELOKRA POS dan KELOKRA WASH mulai Rp 50.000/bulan (Rp 250.000/6 bulan, Rp 500.000/tahun), sedangkan KELOKRA STAY mulai Rp 60.000/bulan (Rp 260.000/6 bulan, Rp 510.000/tahun). Tambah akun staf hanya +1/4 harga dasar.",
+        "Semua aplikasi cloud KELOKRA mendapatkan GRATIS 25 Hari Uji Coba Full Fitur untuk pendaftar baru. Setelah masa uji coba, KELOKRA POS dan KELOKRA WASH mulai Rp 50.000/bulan (Rp 250.000/6 bulan, Rp 500.000/tahun), sedangkan KELOKRA STAY mulai Rp 60.000/bulan (Rp 260.000/6 bulan, Rp 510.000/tahun). Tambah akun staf hanya +1/4 harga dasar. Untuk jasa pembuatan website (KELOKRA WEB), harga mulai Rp 500.000 — silakan konsultasi harga sesuai kebutuhan via WhatsApp.",
       category: "Harga",
       visible: true,
       order: 7,
+    },
+    {
+      id: "faq-8",
+      question: "Bagaimana sistem harga dan pemesanan jasa pembuatan website (KELOKRA WEB)?",
+      answer:
+        "Jasa pembuatan website di KELOKRA WEB dimulai dari Rp 500.000 saja (sistem proyek, bukan langganan bulanan aplikasi kasir). Total biaya akhir menyesuaikan jenis website, jumlah halaman, dan fitur yang dibutuhkan. Silakan chat WhatsApp kami di 085764067575 untuk konsultasi gratis dan estimasi harga.",
+      category: "Website",
+      visible: true,
+      order: 8,
     },
   ],
   whatsapp: {
@@ -499,11 +518,11 @@ export const DEFAULT_PROMO_CMS: PromoCmsContent = {
     },
   },
   seo: {
-    metaTitle: "KELOKRA — Sistem Kasir POS, Laundry (WASH) & Manajemen Kos (STAY) Cloud",
+    metaTitle: "KELOKRA — POS, Laundry (WASH), Manajemen Kos (STAY) & Jasa Website (WEB)",
     metaDescription:
-      "Website resmi KELOKRA. Ekosistem aplikasi cloud untuk Toko & Kafe (KELOKRA POS), Usaha Laundry (KELOKRA WASH), dan Manajemen Kos & Kontrakan (KELOKRA STAY). Gratis uji coba 25 hari full fitur.",
+      "Website resmi KELOKRA. Ekosistem aplikasi cloud untuk Toko & Kafe (POS), Laundry (WASH), Manajemen Kos (STAY) gratis uji coba 25 hari, serta Jasa Pembuatan Website (WEB) mulai Rp 500.000.",
     keywords:
-      "KELOKRA, KELOKRA POS, KELOKRA WASH, KELOKRA STAY, aplikasi kasir, aplikasi laundry, aplikasi manajemen kos, sistem kasir POS, manajemen kontrakan, POS cloud Indonesia",
+      "KELOKRA, KELOKRA POS, KELOKRA WASH, KELOKRA STAY, KELOKRA WEB, jasa pembuatan website, jasa buat website murah, website UMKM 500k, aplikasi kasir, aplikasi laundry, aplikasi manajemen kos, POS cloud Indonesia",
     ogImageUrl: "/og-image.png",
   },
 };

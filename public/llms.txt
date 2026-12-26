@@ -1,12 +1,13 @@
 # KELOKRA
 
-> Ekosistem aplikasi bisnis berbasis cloud untuk UMKM di Indonesia: kasir toko & kafe (KELOKRA POS), manajemen laundry (KELOKRA WASH), dan manajemen kos & kontrakan (KELOKRA STAY). Semua produk tersedia dengan uji coba GRATIS 25 hari full fitur.
+> Ekosistem aplikasi bisnis berbasis cloud untuk UMKM di Indonesia: kasir toko & kafe (KELOKRA POS), manajemen laundry (KELOKRA WASH), manajemen kos & kontrakan (KELOKRA STAY), serta jasa pembuatan website (KELOKRA WEB) mulai Rp 500.000.
 
-## Produk Utama
+## Produk & Layanan Utama
 
 - [KELOKRA POS](https://www.kelokra.web.id/produk/pos): Sistem kasir (POS) multi-usaha untuk kafe, toko ritel, barbershop, bengkel, dan minimarket. Fitur: scan barcode, stok opname, HPP, cetak struk thermal 58mm/80mm, QRIS & transfer bank, shift kasir, mode offline PWA. Aplikasi: https://pos.kelokra.web.id. Harga mulai Rp 50.000/bulan.
 - [KELOKRA WASH](https://www.kelokra.web.id/produk/wash): Sistem kasir khusus usaha laundry kiloan, satuan, express & setrika. Fitur: input kg/pcs, tracking status cucian, nota WhatsApp otomatis, bayar lunas/DP/saat ambil, antar-jemput, shift kasir. Aplikasi: https://wash.kelokra.web.id. Harga mulai Rp 50.000/bulan.
 - [KELOKRA STAY](https://www.kelokra.web.id/produk/stay): Sistem manajemen kos & kontrakan. Fitur: peta kamar visual, check-in & E-Kontrak PDF, saklar listrik (kWh)/air (m³)/WiFi, status bayar per kamar & nama penyewa, Portal Anak Kos publik (cek status & cetak PDF), pengingat WA 1-klik, laporan laba bersih. Aplikasi: https://stay.kelokra.web.id. Harga mulai Rp 60.000/bulan.
+- [KELOKRA WEB](https://www.kelokra.web.id/produk/web): Jasa pembuatan website profesional untuk UMKM, landing page, company profile, katalog, hingga website custom. Dimulai dari Rp 500.000 saja — konsultasi kebutuhan & estimasi harga langsung via WhatsApp.
 
 ## Halaman Penting
 

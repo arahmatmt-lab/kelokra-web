@@ -108,6 +108,12 @@ export function mergeCmsDefaults(
     );
     if (stayFeat) rawFeatures.unshift(stayFeat);
   }
+  if (!rawFeatures.some((f) => f.id === "feat-kelokra-web")) {
+    const webFeat = DEFAULT_PROMO_CMS.features.find(
+      (f) => f.id === "feat-kelokra-web"
+    );
+    if (webFeat) rawFeatures.unshift(webFeat);
+  }
 
   const mergedHome = {
     ...DEFAULT_PROMO_CMS.home,
@@ -122,21 +128,22 @@ export function mergeCmsDefaults(
   if (
     mergedHome.heroBadge === "Sistem Kasir Cloud & Mode Offline PWA" ||
     mergedHome.heroBadge === "KELOKRA POS & KELOKRA WASH (Laundry) • Cloud & Mode Offline" ||
-    (mergedHome.heroBadge?.includes("FREE 25 Hari") && !mergedHome.heroBadge.includes("STAY"))
+    mergedHome.heroBadge === "🎁 Promo Spesial: FREE 25 Hari Full Fitur • POS, WASH & STAY" ||
+    (mergedHome.heroBadge?.includes("FREE 25 Hari") && !mergedHome.heroBadge.includes("Website"))
   ) {
     mergedHome.heroBadge = DEFAULT_PROMO_CMS.home.heroBadge;
     mergedHome.heroSubtitle = DEFAULT_PROMO_CMS.home.heroSubtitle;
   }
   if (
     mergedHome.heroTitle &&
-    !mergedHome.heroTitle.includes("Kos") &&
+    !mergedHome.heroTitle.includes("Website") &&
     (mergedHome.heroTitle.includes("Kelola Penjualan") || mergedHome.heroTitle.includes("KELOKRA"))
   ) {
     mergedHome.heroTitle = DEFAULT_PROMO_CMS.home.heroTitle;
   }
   if (
     mergedSite.footerNote &&
-    !mergedSite.footerNote.includes("STAY") &&
+    !mergedSite.footerNote.includes("Website") &&
     mergedSite.footerNote.startsWith("KELOKRA —")
   ) {
     mergedSite.footerNote = DEFAULT_PROMO_CMS.site.footerNote;
@@ -175,13 +182,29 @@ export function mergeCmsDefaults(
           "085764067575"
         ),
       }));
-      for (const extraId of ["faq-6", "faq-7"]) {
+      for (const extraId of ["faq-6", "faq-7", "faq-8"]) {
         if (!mergedFaqs.some((f) => f.id === extraId)) {
           const defFaq = DEFAULT_PROMO_CMS.faqs.find((f) => f.id === extraId);
           if (defFaq) mergedFaqs.push(defFaq);
         }
       }
-      return mergedFaqs;
+      return mergedFaqs.map((faq) => {
+        if (
+          faq.id === "faq-6" &&
+          !String(faq.question || "").includes("KELOKRA WEB")
+        ) {
+          const defFaq6 = DEFAULT_PROMO_CMS.faqs.find((f) => f.id === "faq-6");
+          return defFaq6 ? { ...faq, ...defFaq6 } : faq;
+        }
+        if (
+          faq.id === "faq-7" &&
+          !String(faq.answer || "").includes("KELOKRA WEB")
+        ) {
+          const defFaq7 = DEFAULT_PROMO_CMS.faqs.find((f) => f.id === "faq-7");
+          return defFaq7 ? { ...faq, ...defFaq7 } : faq;
+        }
+        return faq;
+      });
     })(),
     whatsapp: (() => {
       const mergedWa = {
@@ -212,7 +235,9 @@ export function mergeCmsDefaults(
       if (
         !mergedSeo.metaTitle ||
         mergedSeo.metaTitle ===
-          "KELOKRA — Sistem Kasir Pintar & Manajemen Usaha Berbasis Cloud"
+          "KELOKRA — Sistem Kasir Pintar & Manajemen Usaha Berbasis Cloud" ||
+        mergedSeo.metaTitle ===
+          "KELOKRA — Sistem Kasir POS, Laundry (WASH) & Manajemen Kos (STAY) Cloud"
       ) {
         mergedSeo.metaTitle = DEFAULT_PROMO_CMS.seo.metaTitle;
         mergedSeo.metaDescription = DEFAULT_PROMO_CMS.seo.metaDescription;

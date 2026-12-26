@@ -127,6 +127,44 @@ export function buildSoftwareJsonLd({
   };
 }
 
+export function buildServiceJsonLd({
+  name,
+  description,
+  path,
+  lowPrice,
+  serviceType = "Pembuatan Website",
+}: {
+  name: string;
+  description: string;
+  path: string;
+  lowPrice: number;
+  serviceType?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType,
+    description,
+    url: absoluteUrl(path),
+    image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+    areaServed: "ID",
+    provider: {
+      "@type": "Organization",
+      name: "KELOKRA",
+      url: SITE_URL,
+    },
+    offers: {
+      "@type": "AggregateOffer",
+      lowPrice: String(lowPrice),
+      priceCurrency: "IDR",
+      offerCount: "3",
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl(path),
+    },
+  };
+}
+
 export function buildFaqJsonLd(faqs: FaqItem[]) {
   const visible = faqs.filter((f) => f.visible && f.question && f.answer);
   if (visible.length === 0) return null;

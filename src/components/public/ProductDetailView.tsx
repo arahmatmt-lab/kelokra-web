@@ -23,6 +23,10 @@ import {
   MessageCircle,
   ExternalLink,
   Check,
+  Palette,
+  Search,
+  Layers,
+  Headphones,
 } from "lucide-react";
 import type { PromoCmsContent } from "@/types/promo";
 import { PublicShell } from "@/components/public/PublicShell";
@@ -217,22 +221,96 @@ const STAY_TARGETS = [
   "🏘️ Multi-Cabang Properti Kos",
 ];
 
+const WEB_FEATURES = [
+  {
+    title: "Desain Modern & Responsif (HP & Laptop)",
+    desc: "Tampilan website rapi, ringan, dan menyesuaikan ukuran layar secara otomatis baik dibuka dari smartphone, tablet, maupun komputer.",
+    icon: Smartphone,
+  },
+  {
+    title: "Tampilan Sesuai Identitas Brand Bisnis",
+    desc: "Warna, tipografi, logo, dan tata letak dirancang mengikuti karakter usaha Anda agar terlihat profesional dan dipercaya calon pelanggan.",
+    icon: Palette,
+  },
+  {
+    title: "Integrasi Tombol WhatsApp & Form Kontak",
+    desc: "Pengunjung bisa langsung menghubungi Anda via chat WhatsApp 1-klik atau mengisi formulir pesan dari halaman website.",
+    icon: MessageCircle,
+  },
+  {
+    title: "Struktur SEO Dasar Siap Diindeks Google",
+    desc: "Dilengkapi pengaturan judul halaman, deskripsi meta, dan struktur semantic yang rapi agar website mudah dikenali mesin pencari.",
+    icon: Search,
+  },
+  {
+    title: "Fleksibel & Bisa Custom Sesuai Kebutuhan",
+    desc: "Mulai dari landing page sederhana, company profile multi-halaman, katalog produk/jasa, hingga website custom dengan dashboard admin.",
+    icon: Layers,
+  },
+  {
+    title: "Konsultasi Ramah & Pendampingan Tayang",
+    desc: "Bingung mulai dari mana? Tim KELOKRA siap bantu diskusi konsep, isi konten awal, sampai website Anda siap dibagikan ke pelanggan.",
+    icon: Headphones,
+  },
+];
+
+const WEB_WORKFLOW = [
+  {
+    step: "01",
+    title: "Konsultasi & Konsep via WA",
+    desc: "Ceritakan jenis bisnis, contoh referensi yang disukai, serta fitur yang dibutuhkan langsung lewat chat WhatsApp.",
+    icon: MessageCircle,
+  },
+  {
+    step: "02",
+    title: "Estimasi Harga Transparan",
+    desc: "Harga dimulai Rp 500.000 saja — kami berikan rincian biaya & estimasi pengerjaan yang jelas sesuai cakupan proyek.",
+    icon: Receipt,
+  },
+  {
+    step: "03",
+    title: "Proses Pembuatan & Review",
+    desc: "Tim mulai merancang tampilan & fitur website, lalu mengirimkan tautan pratinjau untuk Anda cek bersama.",
+    icon: Layers,
+  },
+  {
+    step: "04",
+    title: "Website Online & Siap Pakai",
+    desc: "Setelah disetujui, website dipublikasikan dan siap dibagikan ke pelanggan, Google, maupun media sosial Anda.",
+    icon: Globe,
+  },
+];
+
+const WEB_TARGETS = [
+  "🏪 UMKM & Toko Lokal",
+  "🏢 Company Profile & Jasa",
+  "🍽️ Resto, Kafe & Katalog",
+  "👤 Portofolio & Personal Brand",
+  "⚙️ Web Custom & Sistem Bisnis",
+];
+
 export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
   const isWash = product === "WASH";
   const isStay = product === "STAY";
   const isPos = product === "POS";
+  const isWeb = product === "WEB";
 
   const activePosFeatures = cms.features
     .filter(
       (f) =>
-        f.active && f.id !== "feat-kelokra-wash" && f.id !== "feat-kelokra-stay"
+        f.active &&
+        f.id !== "feat-kelokra-wash" &&
+        f.id !== "feat-kelokra-stay" &&
+        f.id !== "feat-kelokra-web"
     )
     .sort((a, b) => a.order - b.order);
   const visiblePackages = cms.packages
     .filter((p) => p.visible)
     .sort((a, b) => a.order - b.order);
 
-  const productName = isStay
+  const productName = isWeb
+    ? "KELOKRA WEB"
+    : isStay
     ? "KELOKRA STAY"
     : isWash
     ? "KELOKRA WASH"
@@ -289,6 +367,17 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
               <Building2 className="w-3.5 h-3.5" />
               <span>KELOKRA STAY</span>
             </Link>
+            <Link
+              href="/produk/web"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${
+                isWeb
+                  ? "bg-violet-600 text-white shadow-sm"
+                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>KELOKRA WEB</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -296,7 +385,9 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
       {/* Product Hero */}
       <section
         className={`border-b border-slate-100 dark:border-slate-800 ${
-          isStay
+          isWeb
+            ? "bg-gradient-to-b from-violet-50/80 via-white to-white dark:from-[#0F2933] dark:via-[#091B22] dark:to-[#091B22]"
+            : isStay
             ? "bg-gradient-to-b from-indigo-50/80 via-white to-white dark:from-[#0F2933] dark:via-[#091B22] dark:to-[#091B22]"
             : isWash
             ? "bg-gradient-to-b from-sky-50/80 via-white to-white dark:from-[#0F2933] dark:via-[#091B22] dark:to-[#091B22]"
@@ -307,14 +398,18 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
           <div className="lg:col-span-6 space-y-5">
             <div
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold ${
-                isStay
+                isWeb
+                  ? "bg-violet-600 text-white"
+                  : isStay
                   ? "bg-indigo-600 text-white"
                   : isWash
                   ? "bg-sky-600 text-white"
                   : "bg-emerald-500 text-white"
               }`}
             >
-              {isStay ? (
+              {isWeb ? (
+                <Globe className="w-3.5 h-3.5" />
+              ) : isStay ? (
                 <Building2 className="w-3.5 h-3.5" />
               ) : isWash ? (
                 <Shirt className="w-3.5 h-3.5" />
@@ -322,7 +417,9 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
                 <Store className="w-3.5 h-3.5" />
               )}
               <span>
-                {isStay
+                {isWeb
+                  ? "KELOKRA WEB • Jasa Pembuatan Website Profesional"
+                  : isStay
                   ? "KELOKRA STAY • Sistem Manajemen Kos & Kontrakan Pintar"
                   : isWash
                   ? "KELOKRA WASH • Khusus Usaha Laundry"
@@ -331,7 +428,9 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F2933] dark:text-white leading-tight">
-              {isStay
+              {isWeb
+                ? "Jasa Pembuatan Website Profesional Mulai Rp 500.000 — Konsultasi Harga via WA"
+                : isStay
                 ? "Kelola Kamar Kos, Tagihan Bulanan, Listrik/Air & Portal Penghuni Tanpa Ribet Manual"
                 : isWash
                 ? "Sistem Kasir Laundry Modern: Nota Cucian, Uang Laci & Laba Bersih Tanpa Selisih"
@@ -339,7 +438,11 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              {isStay ? (
+              {isWeb ? (
+                <>
+                  Selain aplikasi cloud POS, WASH, dan STAY, tim KELOKRA juga menerima <b>jasa pembuatan website</b> untuk UMKM, toko, jasa, portofolio, company profile, hingga web custom. <b>Dimulai Rp 500.000 saja</b> — ceritakan kebutuhan Anda dan konsultasikan estimasi harga langsung via WhatsApp!
+                </>
+              ) : isStay ? (
                 <>
                   Dirancang khusus untuk <b>Pemilik Kos Putra/Putri, Kos Eksklusif, Residence, hingga Kontrakan</b>. Pantau peta kamar, check-in &amp; E-Kontrak PDF, atur saklar listrik/air/WiFi fleksibel, cek status bayar per kamar maupun nama penyewa, hingga bagikan <b>Portal Anak Kos (Cek Bayar &amp; Cetak PDF)</b> — lengkap <b>FREE 25 Hari Uji Coba Full Fitur</b>!
                 </>
@@ -358,7 +461,9 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
                   className={`w-4 h-4 shrink-0 mt-0.5 ${
-                    isStay
+                    isWeb
+                      ? "text-violet-600 dark:text-violet-400"
+                      : isStay
                       ? "text-indigo-600 dark:text-indigo-400"
                       : isWash
                       ? "text-sky-600 dark:text-sky-400"
@@ -366,14 +471,25 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
                   }`}
                 />
                 <span>
-                  <b>Promo Free 25 Hari:</b> Uji coba gratis 25 hari penuh semua
-                  fitur tanpa biaya setup
+                  {isWeb ? (
+                    <>
+                      <b>Harga Terjangkau:</b> Pembuatan website dimulai dari{" "}
+                      <b>Rp 500.000 saja</b> (menyesuaikan kebutuhan &amp; fitur)
+                    </>
+                  ) : (
+                    <>
+                      <b>Promo Free 25 Hari:</b> Uji coba gratis 25 hari penuh
+                      semua fitur tanpa biaya setup
+                    </>
+                  )}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
                   className={`w-4 h-4 shrink-0 mt-0.5 ${
-                    isStay
+                    isWeb
+                      ? "text-violet-600 dark:text-violet-400"
+                      : isStay
                       ? "text-indigo-600 dark:text-indigo-400"
                       : isWash
                       ? "text-sky-600 dark:text-sky-400"
@@ -381,7 +497,9 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
                   }`}
                 />
                 <span>
-                  {isStay
+                  {isWeb
+                    ? "Desain modern, responsif di HP & Laptop, serta langsung terhubung tombol chat WhatsApp"
+                    : isStay
                     ? "Portal Anak Kos Resmi: Penghuni cukup buka link dari HP untuk cek status bayar & unduh PDF"
                     : isWash
                     ? "Gratis bantu inputkan seluruh daftar layanan & harga Laundry Anda sampai siap pakai"
@@ -391,7 +509,9 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
               <li className="flex items-start gap-2.5">
                 <CheckCircle2
                   className={`w-4 h-4 shrink-0 mt-0.5 ${
-                    isStay
+                    isWeb
+                      ? "text-violet-600 dark:text-violet-400"
+                      : isStay
                       ? "text-indigo-600 dark:text-indigo-400"
                       : isWash
                       ? "text-sky-600 dark:text-sky-400"
@@ -399,7 +519,12 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
                   }`}
                 />
                 <span>
-                  {isStay ? (
+                  {isWeb ? (
+                    <>
+                      <b>Konsultasi Gratis via WA:</b> Diskusikan jenis website,
+                      tampilan, dan estimasi biaya sebelum pengerjaan
+                    </>
+                  ) : isStay ? (
                     <>
                       Mulai <b>Rp 60.000 / bulan</b> (sudah termasuk 1 Pemilik Kos
                       + 1 Penjaga Kos, semua fitur aktif 100%)
@@ -417,15 +542,21 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <WhatsAppButton
                 whatsapp={cms.whatsapp}
-                packageName={`Klaim FREE 25 Hari — ${
-                  isStay
-                    ? "KELOKRA STAY (Manajemen Kos)"
-                    : isWash
-                    ? "KELOKRA WASH (Laundry)"
-                    : "KELOKRA POS (Multi-Usaha)"
-                }`}
+                packageName={
+                  isWeb
+                    ? "Konsultasi Jasa Pembuatan Website KELOKRA WEB (Mulai Rp 500.000)"
+                    : `Klaim FREE 25 Hari — ${
+                        isStay
+                          ? "KELOKRA STAY (Manajemen Kos)"
+                          : isWash
+                          ? "KELOKRA WASH (Laundry)"
+                          : "KELOKRA POS (Multi-Usaha)"
+                      }`
+                }
                 label={
-                  isStay
+                  isWeb
+                    ? "Konsultasi Harga via WA"
+                    : isStay
                     ? "Coba Gratis 25 Hari (STAY)"
                     : isWash
                     ? "Coba Gratis 25 Hari (WASH)"
@@ -433,7 +564,9 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
                 }
                 source={`produk_${product.toLowerCase()}_hero`}
                 className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm shadow-md transition ${
-                  isStay
+                  isWeb
+                    ? "bg-violet-600 hover:bg-violet-700"
+                    : isStay
                     ? "bg-indigo-600 hover:bg-indigo-700"
                     : isWash
                     ? "bg-sky-600 hover:bg-sky-700"
@@ -455,7 +588,7 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
                 href="#harga-paket"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-[#0F2933] dark:text-white font-bold text-sm transition"
               >
-                <span>Lihat Harga Paket</span>
+                <span>{isWeb ? "Lihat Opsi Website" : "Lihat Harga Paket"}</span>
                 <ArrowRight className="w-4 h-4 text-emerald-500" />
               </a>
             </div>
@@ -463,7 +596,71 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
 
           {/* Right Hero Mockup */}
           <div className="lg:col-span-6">
-            {isStay ? (
+            {isWeb ? (
+              <div className="rounded-2xl bg-[#0F2933] text-white p-4 sm:p-5 border border-violet-400/30 shadow-xl space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-700 pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full bg-rose-400 inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />
+                    <span className="text-xs font-extrabold text-violet-300 ml-2">
+                      KELOKRA WEB — Preview Website Bisnis Anda
+                    </span>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 text-[11px] font-bold">
+                    ● Mulai Rp 500rb
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-slate-900/90 border border-slate-700/80 p-4 space-y-3">
+                  <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 font-mono">
+                      https://bisnis-anda.id
+                    </span>
+                    <span className="text-emerald-400 font-bold">
+                      SSL &amp; Responsif ✓
+                    </span>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-gradient-to-br from-violet-600/30 via-indigo-600/20 to-emerald-500/15 border border-violet-400/30 space-y-2">
+                    <span className="inline-block px-2 py-0.5 rounded-md bg-amber-400 text-[#0F2933] text-[10px] font-extrabold uppercase">
+                      Tampilan Brand Anda
+                    </span>
+                    <p className="text-base sm:text-lg font-extrabold text-white leading-snug">
+                      Hadir Lebih Profesional di Google &amp; Dipercaya Calon
+                      Pelanggan
+                    </p>
+                    <p className="text-[11px] text-slate-200">
+                      Profil usaha, katalog produk/jasa, galeri, peta lokasi, &amp;
+                      tombol order WhatsApp dalam 1 website rapi.
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <span className="px-3 py-1 rounded-lg bg-emerald-500 text-white text-[11px] font-bold">
+                        Chat WhatsApp
+                      </span>
+                      <span className="px-3 py-1 rounded-lg bg-white/10 text-white text-[11px] font-bold">
+                        Lihat Katalog
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 text-[11px]">
+                    <div className="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                      <p className="text-violet-300 font-extrabold">Landing Page</p>
+                      <p className="text-slate-300">Mulai Rp 500k</p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                      <p className="text-sky-300 font-extrabold">Company Profile</p>
+                      <p className="text-slate-300">Konsultasi WA</p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                      <p className="text-emerald-300 font-extrabold">Web Custom</p>
+                      <p className="text-slate-300">Sesuai Fitur</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : isStay ? (
               <div className="rounded-2xl bg-[#0F2933] text-white p-4 sm:p-5 border border-indigo-400/30 shadow-xl space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-700 pb-3">
                   <div className="flex items-center gap-2">
@@ -696,17 +893,25 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
         <div className="text-center max-w-2xl mx-auto space-y-1.5">
           <span
             className={`text-xs font-extrabold uppercase tracking-wider ${
-              isStay
+              isWeb
+                ? "text-violet-600"
+                : isStay
                 ? "text-indigo-600"
                 : isWash
                 ? "text-sky-600"
                 : "text-emerald-600"
             }`}
           >
-            {isStay ? "Jenis Properti yang Cocok" : "Bidang Usaha yang Cocok"}
+            {isWeb
+              ? "Jenis Website yang Bisa Dibuat"
+              : isStay
+              ? "Jenis Properti yang Cocok"
+              : "Bidang Usaha yang Cocok"}
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F2933] dark:text-white">
-            {isStay
+            {isWeb
+              ? "Cocok untuk Bisnis Kecil, Brand Profesional hingga Kebutuhan Custom"
+              : isStay
               ? "Dibuat Khusus untuk Semua Skala Usaha Kos & Kontrakan"
               : isWash
               ? "Dibuat Khusus untuk Semua Skala Usaha Laundry"
@@ -715,22 +920,29 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs font-extrabold">
-          {(isStay ? STAY_TARGETS : isWash ? WASH_TARGETS : POS_TARGETS).map(
-            (label, idx) => (
-              <div
-                key={idx}
-                className={`p-4 rounded-2xl border text-[#0F2933] dark:text-white ${
-                  isStay
-                    ? "bg-indigo-50/70 dark:bg-slate-900 border-indigo-500/20"
-                    : isWash
-                    ? "bg-sky-50/70 dark:bg-slate-900 border-sky-500/20"
-                    : "bg-emerald-50/70 dark:bg-slate-900 border-emerald-500/20"
-                }`}
-              >
-                {label}
-              </div>
-            )
-          )}
+          {(isWeb
+            ? WEB_TARGETS
+            : isStay
+            ? STAY_TARGETS
+            : isWash
+            ? WASH_TARGETS
+            : POS_TARGETS
+          ).map((label, idx) => (
+            <div
+              key={idx}
+              className={`p-4 rounded-2xl border text-[#0F2933] dark:text-white ${
+                isWeb
+                  ? "bg-violet-50/70 dark:bg-slate-900 border-violet-500/20"
+                  : isStay
+                  ? "bg-indigo-50/70 dark:bg-slate-900 border-indigo-500/20"
+                  : isWash
+                  ? "bg-sky-50/70 dark:bg-slate-900 border-sky-500/20"
+                  : "bg-emerald-50/70 dark:bg-slate-900 border-emerald-500/20"
+              }`}
+            >
+              {label}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -774,21 +986,27 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
         <div className="max-w-3xl space-y-2">
           <span
             className={`text-xs font-extrabold uppercase tracking-wider ${
-              isStay
+              isWeb
+                ? "text-violet-600"
+                : isStay
                 ? "text-indigo-600"
                 : isWash
                 ? "text-sky-600"
                 : "text-emerald-600"
             }`}
           >
-            {isStay
+            {isWeb
+              ? "Keunggulan Jasa Pembuatan Website KELOKRA WEB"
+              : isStay
               ? "Detail Lengkap Fitur KELOKRA STAY"
               : isWash
               ? "Detail Lengkap Fitur KELOKRA WASH"
               : "Detail Lengkap Modul KELOKRA POS"}
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2933] dark:text-white">
-            {isStay
+            {isWeb
+              ? "Website Rapi, Responsif & Siap Dipakai untuk Promosi Bisnis"
+              : isStay
               ? "9 Modul Lengkap dari Peta Kamar hingga Portal Pembayaran Anak Kos"
               : isWash
               ? "Semua Kemampuan Khusus untuk Operasional Laundry Harian"
@@ -796,7 +1014,67 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
           </h2>
         </div>
 
-        {isStay ? (
+        {isWeb ? (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {WEB_FEATURES.map((wf, idx) => {
+                const IconComp = wf.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-violet-400 transition space-y-3"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-[#0F2933] dark:text-white">
+                      {wf.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {wf.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Workflow Steps for Website Creation */}
+            <div className="rounded-3xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+              <div className="space-y-1">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-violet-600">
+                  Alur Pemesanan Website
+                </span>
+                <h3 className="text-xl font-extrabold text-[#0F2933] dark:text-white">
+                  Semudah 4 Langkah dari Chat WA Hingga Website Online
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {WEB_WORKFLOW.map((item) => {
+                  const StepIcon = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-600 text-white">
+                          Langkah {item.step}
+                        </span>
+                        <StepIcon className="w-4 h-4 text-violet-600" />
+                      </div>
+                      <h4 className="text-sm font-extrabold text-[#0F2933] dark:text-white">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </>
+        ) : isStay ? (
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {STAY_FEATURES.map((sf, idx) => {
@@ -952,13 +1230,19 @@ export function ProductDetailView({ product, cms }: ProductDetailViewProps) {
           <div className="text-center max-w-2xl mx-auto space-y-2.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Harga Transparan &amp; Promo Free 25 Hari</span>
+              <span>
+                {isWeb
+                  ? "Mulai Rp 500.000 • Konsultasi Harga via WhatsApp"
+                  : "Harga Transparan & Promo Free 25 Hari"}
+              </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2933] dark:text-white">
-              Harga Paket {productName}
+              {isWeb ? "Opsi Layanan & Estimasi Harga KELOKRA WEB" : `Harga Paket ${productName}`}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              {isStay
+              {isWeb
+                ? "Pembuatan website dimulai dari Rp 500.000 saja. Harga akhir menyesuaikan halaman, desain, dan fitur yang Anda butuhkan — konsultasi gratis langsung lewat chat WhatsApp."
+                : isStay
                 ? "Semua fitur kos aktif 100% tanpa dikunci! Mulai Rp 60.000/bulan (1 Pemilik Kos + 1 Penjaga Kos, sudah termasuk Portal Anak Kos & Cetak PDF), tambah penjaga hanya +1/4 harga."
                 : "Semua fitur aktif 100% tanpa dikunci! Mulai Rp 50.000/bulan (1 Owner + 1 Kasir), tambah kasir ke-2 atau ke-3 hanya +1/4 harga (+25%)."}
             </p>
